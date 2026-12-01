@@ -3,6 +3,8 @@
 import Navbar from '@/components/Navbar';
 import RevolvingLogos from '@/components/RevolvingLogos';
 import SettlementCalculator from '@/components/SettlementCalculator';
+import FaqSection from '@/components/FaqSection';
+import BlogsSection from '@/components/BlogsSection';
 import CtaFooter from '@/components/CtaFooter';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
@@ -128,6 +130,12 @@ export default function Home() {
 
       {/* Settlement Estimator Section */}
       <SettlementCalculator />
+
+      {/* FAQ Section */}
+      <FaqSection />
+
+      {/* Blogs Section */}
+      <BlogsSection />
 
       {/* CTA & Footer Section */}
       <CtaFooter />
