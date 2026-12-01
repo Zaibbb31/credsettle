@@ -11,10 +11,10 @@ import {
 } from '@inkheart/core-solid-rounded';
 
 const TEAM_AVATARS = [
-  { bg: 'bg-[#DCEBFF]', skin: '#D9A077', hair: '#1E293B', shirt: '#1F5EFF' },
-  { bg: 'bg-[#E2E8F0]', skin: '#C6865C', hair: '#0F172A', shirt: '#334155' },
-  { bg: 'bg-[#E0F2FE]', skin: '#EAB696', hair: '#475569', shirt: '#0B1733' },
-  { bg: 'bg-[#EFF6FF]', skin: '#B97A57', hair: '#1E293B', shirt: '#2563EB' },
+  { src: '/testimonials/human-1.jpg', alt: 'Specialist Priya' },
+  { src: '/testimonials/human-2.jpg', alt: 'Specialist Rohan' },
+  { src: '/testimonials/human-3.jpg', alt: 'Specialist Arjun' },
+  { src: '/testimonials/human-4.jpg', alt: 'Specialist Ananya' },
 ];
 
 const LANGUAGES = ['En', 'Hi', 'Ta', 'Bn'];
@@ -46,20 +46,16 @@ export default function CtaFooter() {
           <div className="flex items-center gap-2.5">
             <span className="text-xs font-normal text-slate-500">Our team</span>
             <div className="flex -space-x-2.5">
-              {TEAM_AVATARS.map((member, index) => (
+              {TEAM_AVATARS.map((member) => (
                 <div
-                  key={index}
-                  className={`w-9 h-9 rounded-full ${member.bg} ring-2 ring-white shadow-[0_1px_4px_rgba(15,23,42,0.08)] overflow-hidden flex items-end justify-center`}
-                  aria-hidden="true"
+                  key={member.src}
+                  className="w-9 h-9 rounded-full ring-2 ring-white shadow-[0_1px_4px_rgba(15,23,42,0.08)] overflow-hidden bg-slate-200"
                 >
-                  <svg viewBox="0 0 36 36" className="w-full h-full">
-                    <circle cx="18" cy="14" r="6" fill={member.hair} />
-                    <circle cx="18" cy="15" r="5" fill={member.skin} />
-                    <path
-                      d="M7 36c0-6.5 4.9-10.5 11-10.5S29 29.5 29 36"
-                      fill={member.shirt}
-                    />
-                  </svg>
+                  <img
+                    src={member.src}
+                    alt={member.alt}
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
               ))}
             </div>
