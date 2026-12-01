@@ -4,6 +4,8 @@ import Navbar from '@/components/Navbar';
 import RevolvingLogos from '@/components/RevolvingLogos';
 import SettlementCalculator from '@/components/SettlementCalculator';
 import SettlementSteps from '@/components/SettlementSteps';
+import WhyUsSection from '@/components/WhyUsSection';
+import ServicesSection from '@/components/ServicesSection';
 import TestimonialSection from '@/components/TestimonialSection';
 import FaqSection from '@/components/FaqSection';
 import BlogsSection from '@/components/BlogsSection';
@@ -135,6 +137,12 @@ export default function Home() {
 
       {/* Three-Step Settlement Timeline */}
       <SettlementSteps />
+
+      {/* Why Us Section */}
+      <WhyUsSection />
+
+      {/* Services Section */}
+      <ServicesSection />
 
       {/* Testimonial Section */}
       <TestimonialSection />

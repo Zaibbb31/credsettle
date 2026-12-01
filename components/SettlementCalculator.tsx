@@ -30,7 +30,7 @@ export default function SettlementCalculator() {
   const maxSettlement = Math.round(totalDebt * 0.55);
 
   return (
-    <section id="services" className="py-16 lg:py-24 bg-white">
+    <section id="calculator" className="py-16 lg:py-24 bg-white">
       <div className="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Column: Heading & Copy */}
