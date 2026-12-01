@@ -6,6 +6,7 @@ import SettlementCalculator from '@/components/SettlementCalculator';
 import SettlementSteps from '@/components/SettlementSteps';
 import WhyUsSection from '@/components/WhyUsSection';
 import ServicesSection from '@/components/ServicesSection';
+import CredibilitySection from '@/components/CredibilitySection';
 import TestimonialSection from '@/components/TestimonialSection';
 import FaqSection from '@/components/FaqSection';
 import BlogsSection from '@/components/BlogsSection';
@@ -143,6 +144,9 @@ export default function Home() {
 
       {/* Services Section */}
       <ServicesSection />
+
+      {/* Credibility & Media Section */}
+      <CredibilitySection />
 
       {/* Testimonial Section */}
       <TestimonialSection />
