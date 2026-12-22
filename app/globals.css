@@ -2,80 +2,396 @@
 
 @theme {
   --container-8xl: 88rem;
+
+  /* Brand palette: bg-primary, text-navy, border-primary/20, etc. */
+  --color-primary: #017aff;
+  --color-navy: #0c2756;
+  --color-white: #ffffff;
+}
+
+/* Inter is loaded in app/layout.tsx via next/font */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 @utility max-w-8xl {
   max-width: var(--container-8xl, 88rem);
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+/* Hero: always exactly one screen tall. The stage takes the height left
+   between the copy and the strip, and the umbrella scene scales to fit it. */
+.hero-title {
+  font-size: min(8.3vw, 7svh, 3.75rem);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+.hero-stage {
+  container-type: size;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: min(2.5rem, 3.5svh);
 }
 
-@keyframes orbit-spin {
+.hero-scene {
+  --scene-width: min(56vw, 60rem);
+  --headroom: 0px;
+  container-type: inline-size;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+  width: min(var(--scene-width), (100cqh - var(--headroom)) * 1.6);
+  aspect-ratio: 1.6;
+}
+
+.hero-hill {
+  inset: 22% -45% -110%;
+}
+
+.hero-notice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7.25rem;
+  padding: 0.75rem 0.875rem 0.875rem;
+  border-radius: 0.375rem;
+  background: var(--color-white);
+  box-shadow: 0 6px 20px rgb(12 39 86 / 0.12);
+  translate: var(--rest);
+  rotate: var(--tilt);
+}
+
+@media (width < 64rem) or (orientation: portrait) {
+  .hero-scene {
+    --scene-width: 92vw;
+    --headroom: 2rem;
+  }
+
+  /* No side margins on phones and tablets: keep two notices, above the
+     umbrella. */
+  .hero-notice {
+    scale: 0.8;
+  }
+  .hero-notice:nth-child(1) {
+    --rest: 3cqw -9cqw !important;
+  }
+  .hero-notice:nth-child(2) {
+    --rest: 69cqw -10cqw !important;
+  }
+  .hero-notice:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (width < 40rem) {
+  .hero-scene {
+    --scene-width: 108vw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-notice {
+    animation: hero-notice 1.9s var(--delay) both;
+  }
+}
+
+@keyframes hero-notice {
+  0% {
+    translate: var(--from);
+    rotate: calc(var(--tilt) * -4);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  42% {
+    translate: var(--hit);
+    rotate: calc(var(--tilt) * 2);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.12, 0.8, 0.3, 1);
+  }
+  100% {
+    translate: var(--rest);
+    rotate: var(--tilt);
+  }
+}
+
+/* Sections below the hero: one screen tall each. */
+.screen-section {
+  display: flex;
+  height: 100svh;
+  min-height: 38rem;
+  padding-block: min(4rem, 4svh);
+}
+
+.section-title {
+  font-size: min(8.3vw, 7.5svh, 4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@media (width < 40rem) {
+  .services-title {
+    font-size: 6.9vw;
+  }
+}
+
+@media (width >= 64rem) and (width < 80rem) {
+  .benefits-title {
+    font-size: min(2.875rem, 7.5svh);
+  }
+}
+
+/* Services: the CredSettle logo as the centerpiece. */
+.services-logo {
+  --bar: 0.625rem;
+  --inset: 0.875rem;
+  width: 100%;
+  height: min(9rem, 16svh);
+}
+
+@media (width >= 64rem) {
+  .services-logo {
+    --bar: 1.25rem;
+    --inset: 1.75rem;
+    width: clamp(18rem, 31vw, 28rem);
+    height: 100%;
+  }
+}
+
+/* Shows only the lettering of logo.svg (65 x 20) by masking off its brackets. */
+.services-wordmark {
+  width: min(68%, 15rem);
+  aspect-ratio: 56 / 11;
+  background: var(--color-white);
+  mask: url("/logo.svg") 50% 50% / calc(100% * 65 / 56) auto no-repeat;
+}
+
+@media (width >= 64rem) {
+  .services-wordmark {
+    width: 64%;
+  }
+}
+
+.services-bracket {
+  position: absolute;
+  inset-block: var(--inset);
+  width: 34%;
+  border: 0 solid var(--color-white);
+}
+.services-bracket-start {
+  left: var(--inset);
+  border-left-width: var(--bar);
+  border-bottom-width: var(--bar);
+}
+.services-bracket-end {
+  right: var(--inset);
+  border-right-width: var(--bar);
+  border-top-width: var(--bar);
+}
+
+.services-card {
+  transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.services-card:hover {
+  translate: 0 -0.375rem;
+}
+
+/* Benefits: phone whose screen follows the open benefit. */
+.benefits-disc {
+  translate: -50%;
+}
+
+/* Phones: a smaller scene, cropped at the bottom by the space available. */
+@media (width < 40rem) {
+  .benefits-scene {
+    zoom: 0.72;
+  }
+}
+
+.benefit-screen {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+.benefit-screen[data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+}
+.benefit-bar {
+  width: 45%;
+}
+.benefit-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.benefit-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.benefit-timer {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .benefit-panel {
+    transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .benefit-timer {
+    display: block;
+    transform-origin: left;
+    animation: benefit-timer 4.5s linear both;
+  }
+  .benefits-list:is(:hover, :focus-within) .benefit-timer {
+    animation-play-state: paused;
+  }
+
+  [data-active="true"] .benefit-items > * {
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  [data-active="true"] .benefit-items > :nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  [data-active="true"] .benefit-items > :nth-child(2) {
+    animation-delay: 0.35s;
+  }
+  [data-active="true"] .benefit-items > :nth-child(3) {
+    animation-delay: 0.6s;
+  }
+  [data-active="true"] .benefit-bar {
+    animation: benefit-bar 1.1s 0.6s cubic-bezier(0.65, 0, 0.2, 1) backwards;
+  }
+}
+
+/* Entrances: wait for the section, then play once. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-seen="false"] :is(.section-title, .services-logo, .services-card, .benefits-list, .benefits-scene) {
+    opacity: 0;
+  }
+
+  [data-seen="true"] .section-title {
+    animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  /* The logo assembles, then the cards come out from behind it. */
+  [data-seen="true"] .services-logo {
+    z-index: 1;
+    animation: logo-grow 0.8s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  [data-seen="true"] .services-bracket {
+    animation: bracket-in 0.9s 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .services-bracket-start {
+    --away: 60% -40%;
+  }
+  .services-bracket-end {
+    --away: -60% 40%;
+  }
+  [data-seen="true"] .services-wordmark {
+    animation: wipe 0.9s 0.7s cubic-bezier(0.65, 0, 0.2, 1) backwards;
+  }
+  [data-seen="true"] .services-card {
+    animation: card-out 0.9s calc(1s + var(--i) * 0.14s) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .services-card-left {
+    --away: 70%;
+    --turn: 5deg;
+  }
+  .services-card-right {
+    --away: -70%;
+    --turn: -5deg;
+  }
+
+  [data-seen="true"] .benefits-list > li {
+    animation: slide-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .benefits-list > :nth-child(1) {
+    animation-delay: 0.25s !important;
+  }
+  .benefits-list > :nth-child(2) {
+    animation-delay: 0.37s !important;
+  }
+  .benefits-list > :nth-child(3) {
+    animation-delay: 0.49s !important;
+  }
+  .benefits-list > :nth-child(4) {
+    animation-delay: 0.61s !important;
+  }
+  [data-seen="true"] .benefits-disc {
+    animation: disc-in 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  [data-seen="true"] .benefits-phone {
+    animation: stand-up 1s 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  [data-seen="true"] .benefits-advisor {
+    animation: step-out 0.9s 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@keyframes rise {
   from {
-    transform: rotate(0deg);
+    translate: 0 1.5rem;
+    opacity: 0;
+  }
+}
+@keyframes logo-grow {
+  from {
+    scale: 0.7;
+    opacity: 0;
+  }
+}
+@keyframes bracket-in {
+  from {
+    translate: var(--away);
+    opacity: 0;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    transform: rotate(360deg);
+    clip-path: inset(0);
   }
 }
-
-@keyframes orbit-spin-reverse {
+@keyframes card-out {
   from {
-    transform: rotate(0deg);
+    translate: var(--away);
+    rotate: var(--turn);
+    opacity: 0;
   }
-  to {
-    transform: rotate(-360deg);
+}
+@keyframes slide-in {
+  from {
+    translate: -4rem;
+    opacity: 0;
   }
 }
-
-.animate-orbit {
-  animation: orbit-spin 36s linear infinite;
+@keyframes disc-in {
+  from {
+    scale: 0;
+  }
 }
-
-.animate-orbit-reverse {
-  animation: orbit-spin-reverse 36s linear infinite;
+@keyframes stand-up {
+  from {
+    translate: 0 100%;
+  }
 }
-
-.settlement-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 3px;
-  border-radius: 9999px;
-  outline: none;
-  cursor: pointer;
+@keyframes step-out {
+  from {
+    translate: -90%;
+  }
 }
-
-.settlement-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: #08203e;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.15s ease;
+@keyframes benefit-bar {
+  from {
+    width: 100%;
+  }
 }
-
-.settlement-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
-}
-
-.settlement-slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: #08203e;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.15s ease;
+@keyframes benefit-timer {
+  from {
+    transform: scaleX(0);
+  }
 }

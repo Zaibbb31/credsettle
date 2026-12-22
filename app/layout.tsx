@@ -20,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans bg-white text-slate-900 selection:bg-[#1F5EFF] selection:text-white">
+      <body className="min-h-full flex flex-col font-sans bg-white text-navy selection:bg-primary selection:text-white">
         {children}
       </body>
     </html>
