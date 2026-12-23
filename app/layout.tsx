@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Anek_Latin } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+// Drawn by Ek Type in Mumbai as part of a family for ten Indian scripts.
+const anek = Anek_Latin({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-anek",
   display: "swap",
 });
 
@@ -19,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${anek.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans bg-white text-navy selection:bg-primary selection:text-white">
         {children}
       </body>

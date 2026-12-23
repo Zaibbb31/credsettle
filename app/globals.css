@@ -7,391 +7,330 @@
   --color-primary: #017aff;
   --color-navy: #0c2756;
   --color-white: #ffffff;
+  /* What is owed. Never decoration: it goes away as things get settled. */
+  --color-due: #d93a25;
 }
 
-/* Inter is loaded in app/layout.tsx via next/font */
+/* Anek Latin is loaded in app/layout.tsx via next/font */
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
 }
 
 @utility max-w-8xl {
   max-width: var(--container-8xl, 88rem);
 }
 
-/* Hero: always exactly one screen tall. The stage takes the height left
-   between the copy and the strip, and the umbrella scene scales to fit it. */
-.hero-title {
-  font-size: min(8.3vw, 7svh, 3.75rem);
+/* Text animated by components/ScrollText.tsx: shown as is when motion is
+   unwanted or scripts cannot run. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-text {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+@media (scripting: none) {
+  .scroll-text {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
-.hero-stage {
-  container-type: size;
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  margin-top: min(2.5rem, 3.5svh);
+/* Hero: one screen tall and pinned for a second screen of scrolling. */
+.hero {
+  height: 220svh;
 }
 
-.hero-scene {
-  --scene-width: min(56vw, 60rem);
-  --headroom: 0px;
-  container-type: inline-size;
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  translate: -50%;
-  width: min(var(--scene-width), (100cqh - var(--headroom)) * 1.6);
-  aspect-ratio: 1.6;
-}
-
-.hero-hill {
-  inset: 22% -45% -110%;
-}
-
-.hero-notice {
-  position: absolute;
+.hero-screen {
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 7.25rem;
-  padding: 0.75rem 0.875rem 0.875rem;
-  border-radius: 0.375rem;
-  background: var(--color-white);
-  box-shadow: 0 6px 20px rgb(12 39 86 / 0.12);
-  translate: var(--rest);
-  rotate: var(--tilt);
+  display: flex;
+  height: 100svh;
+  min-height: 34rem;
+  padding-top: 5rem; /* The floating navbar. */
+  flex-direction: column;
+  overflow: clip;
 }
 
-@media (width < 64rem) or (orientation: portrait) {
-  .hero-scene {
-    --scene-width: 92vw;
-    --headroom: 2rem;
-  }
-
-  /* No side margins on phones and tablets: keep two notices, above the
-     umbrella. */
-  .hero-notice {
-    scale: 0.8;
-  }
-  .hero-notice:nth-child(1) {
-    --rest: 3cqw -9cqw !important;
-  }
-  .hero-notice:nth-child(2) {
-    --rest: 69cqw -10cqw !important;
-  }
-  .hero-notice:nth-child(n + 3) {
-    display: none;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-@media (width < 40rem) {
-  .hero-scene {
-    --scene-width: 108vw;
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+}
+
+/* A clear blue sky that dissolves into the white page. */
+.hero-sky {
+  --sky-hold: 42%;
+  --sky-end: 84%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  /* Eased stops, so there is no visible edge where the blue runs out. */
+  background: linear-gradient(
+    to bottom,
+    #0857c4,
+    #0d62d3 var(--sky-hold),
+    #3a8ff3 calc(var(--sky-hold) + (var(--sky-end) - var(--sky-hold)) * 0.3),
+    #8fc0fb calc(var(--sky-hold) + (var(--sky-end) - var(--sky-hold)) * 0.62),
+    #dfedff calc(var(--sky-hold) + (var(--sky-end) - var(--sky-hold)) * 0.86),
+    var(--color-white) var(--sky-end)
+  );
+}
+
+@media (width >= 64rem) {
+  .hero-sky {
+    --sky-hold: 60%;
+    --sky-end: 90%;
+  }
+}
+
+/* Placed by its seal: beside the headline on phones, above it on desktop. */
+.bank {
+  position: absolute;
+  top: 4.75rem;
+  left: 85%;
+  width: 60rem;
+  max-width: none;
+  translate: -50%;
+}
+
+/* Small text crosses the building here, so it stays fainter. */
+@media (width < 64rem) {
+  .bank-roof,
+  .bank-pillar {
+    opacity: 0.5;
+  }
+}
+
+@media (width >= 64rem) {
+  .bank {
+    top: 7svh;
+    left: 39%;
+    width: max(105vw, 80rem);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-notice {
-    animation: hero-notice 1.9s var(--delay) both;
+  .bank-pillar {
+    animation: pillar-rise 1s calc(var(--i) * 0.07s) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .bank-roof {
+    animation: roof-land 0.9s 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 }
 
-@keyframes hero-notice {
-  0% {
-    translate: var(--from);
-    rotate: calc(var(--tilt) * -4);
+@keyframes pillar-rise {
+  from {
+    translate: 0 160px;
     opacity: 0;
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
-  }
-  15% {
-    opacity: 1;
-  }
-  42% {
-    translate: var(--hit);
-    rotate: calc(var(--tilt) * 2);
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.12, 0.8, 0.3, 1);
-  }
-  100% {
-    translate: var(--rest);
-    rotate: var(--tilt);
   }
 }
 
-/* Sections below the hero: one screen tall each. */
-.screen-section {
+@keyframes roof-land {
+  from {
+    translate: 0 -40px;
+    opacity: 0;
+  }
+}
+
+.hero-title {
+  font-size: min(8.4vw, 5.2svh);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+@media (width >= 64rem) {
+  .hero-title {
+    font-size: min(4vw, 8.5svh, 4rem);
+  }
+}
+
+/* The line runs through the first row of text, then the second. */
+.hero-strike {
+  background: linear-gradient(var(--color-white), var(--color-white)) 0 48% / 0% 0.07em no-repeat;
+}
+
+.paper-stage {
+  container-type: size;
+  position: relative;
+  height: 100%;
+}
+
+.paper-slot {
+  position: absolute;
+  top: calc(50% - 32cqmin + var(--i) * -0.7cqmin);
+  left: calc(50% - 24cqmin + var(--i) * 0.7cqmin);
+  width: 48cqmin;
+  height: 64cqmin;
+}
+
+.paper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 5cqmin;
+  box-shadow: 0 0 0 1px rgb(12 39 86 / 0.14), 0 1cqmin 3cqmin rgb(12 39 86 / 0.14);
+}
+
+.paper-stamp {
+  position: absolute;
+  right: -7cqmin;
+  bottom: 9cqmin;
+  rotate: -9deg;
+  border: 1.1cqmin solid var(--color-primary);
+  background: var(--color-white);
+  padding: 2.2cqmin 3.4cqmin 1.4cqmin;
+  font-size: 9.5cqmin;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+/* Client reviews, on the same paper as the settlement letter. */
+.review-sheet {
   display: flex;
-  height: 100svh;
-  min-height: 38rem;
-  padding-block: min(4rem, 4svh);
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgb(12 39 86 / 0.16);
+  background: var(--color-white);
+  padding: clamp(1.5rem, 2.4vw, 2.25rem);
+  box-shadow: 0 6px 24px rgb(12 39 86 / 0.07);
+}
+
+.review-stamp {
+  rotate: -8deg;
+  border: 0.1875rem solid var(--color-primary);
+  padding: 0.375rem 0.625rem 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+/* The logo in white, cut from the blue logo file. */
+.footer-logo {
+  width: 7rem;
+  aspect-ratio: 65 / 20;
+  background: var(--color-white);
+  mask: url("/logo.svg") center / contain no-repeat;
+}
+
+.footer-stamp {
+  width: fit-content;
+  rotate: -7deg;
+  border: 0.375rem solid var(--color-white);
+  padding: 0.75rem 1.25rem 0.5rem;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-slot {
+    animation: paper-drop 0.7s calc(0.1s + var(--i) * 0.11s) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+  }
+}
+
+@keyframes paper-drop {
+  from {
+    translate: 0 -60cqmin;
+    rotate: 12deg;
+    opacity: 0;
+  }
+}
+
+/* Sections below the hero: the same 60px of space above and below each. */
+/* Loan list: big names, with the active one in full colour. */
+.loan-name {
+  font-size: clamp(1.375rem, 2.8vw, 2.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+/* Linked from the footer: land mid-screen, where a row becomes active. */
+.loan-row {
+  scroll-margin-top: 42svh;
+}
+
+.loan-poster {
+  position: sticky;
+  top: 14svh;
+  aspect-ratio: 1;
+  max-height: 72svh;
+  overflow: clip;
+}
+
+@media (width >= 64rem) {
+  .loan-row {
+    transition: color 0.3s;
+  }
+  .loan-row p {
+    transition: opacity 0.3s;
+  }
+  .loan-row[data-active="false"] .loan-name {
+    color: rgb(12 39 86 / 0.5);
+  }
+  .loan-row[data-active="true"] .loan-name {
+    color: var(--color-primary);
+  }
+}
+
+:root {
+  --section-title-size: clamp(1.625rem, 3.4vw, 3rem);
+}
+
+.page-section {
+  scroll-margin-top: 2.5rem;
+  padding-block: --spacing(15);
 }
 
 .section-title {
-  font-size: min(8.3vw, 7.5svh, 4rem);
+  font-size: var(--section-title-size);
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 0.95;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-@media (width < 40rem) {
-  .services-title {
-    font-size: 6.9vw;
-  }
+/* Benefits: the title pins above picture cards that stack up as the page
+   scrolls, each a little lower so the edges of those beneath stay visible.
+   The stack rests one section padding above the bottom of the screen, which is
+   exactly where the last card ends up, so it always covers the others. */
+.benefits {
+  --card-height: clamp(24rem, 50svh, 32rem);
+  --title-gap: clamp(2rem, 5svh, 3rem);
+  --stack-top: calc(100svh - var(--card-height) - 2.25rem - --spacing(15));
 }
 
-@media (width >= 64rem) and (width < 80rem) {
-  .benefits-title {
-    font-size: min(2.875rem, 7.5svh);
-  }
+.benefits-title {
+  position: sticky;
+  /* Two lines of .section-title, then the gap. */
+  top: calc(var(--stack-top) - var(--title-gap) - 1.9 * var(--section-title-size));
+  margin-bottom: var(--title-gap);
 }
 
-/* Services: the CredSettle logo as the centerpiece. */
-.services-logo {
-  --bar: 0.625rem;
-  --inset: 0.875rem;
-  width: 100%;
-  height: min(9rem, 16svh);
-}
-
-@media (width >= 64rem) {
-  .services-logo {
-    --bar: 1.25rem;
-    --inset: 1.75rem;
-    width: clamp(18rem, 31vw, 28rem);
-    height: 100%;
-  }
-}
-
-/* Shows only the lettering of logo.svg (65 x 20) by masking off its brackets. */
-.services-wordmark {
-  width: min(68%, 15rem);
-  aspect-ratio: 56 / 11;
-  background: var(--color-white);
-  mask: url("/logo.svg") 50% 50% / calc(100% * 65 / 56) auto no-repeat;
-}
-
-@media (width >= 64rem) {
-  .services-wordmark {
-    width: 64%;
-  }
-}
-
-.services-bracket {
-  position: absolute;
-  inset-block: var(--inset);
-  width: 34%;
-  border: 0 solid var(--color-white);
-}
-.services-bracket-start {
-  left: var(--inset);
-  border-left-width: var(--bar);
-  border-bottom-width: var(--bar);
-}
-.services-bracket-end {
-  right: var(--inset);
-  border-right-width: var(--bar);
-  border-top-width: var(--bar);
-}
-
-.services-card {
-  transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.services-card:hover {
-  translate: 0 -0.375rem;
-}
-
-/* Benefits: phone whose screen follows the open benefit. */
-.benefits-disc {
-  translate: -50%;
-}
-
-/* Phones: a smaller scene, cropped at the bottom by the space available. */
-@media (width < 40rem) {
-  .benefits-scene {
-    zoom: 0.72;
-  }
-}
-
-.benefit-screen {
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.25s ease, visibility 0.25s;
-}
-.benefit-screen[data-active="true"] {
-  visibility: visible;
-  opacity: 1;
-}
-.benefit-bar {
-  width: 45%;
-}
-.benefit-panel {
+.benefit-card {
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i) * 0.75rem);
   display: grid;
-  grid-template-rows: 0fr;
-}
-.benefit-panel[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-.benefit-timer {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .benefit-panel {
-    transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .benefit-timer {
-    display: block;
-    transform-origin: left;
-    animation: benefit-timer 4.5s linear both;
-  }
-  .benefits-list:is(:hover, :focus-within) .benefit-timer {
-    animation-play-state: paused;
-  }
-
-  [data-active="true"] .benefit-items > * {
-    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  [data-active="true"] .benefit-items > :nth-child(1) {
-    animation-delay: 0.1s;
-  }
-  [data-active="true"] .benefit-items > :nth-child(2) {
-    animation-delay: 0.35s;
-  }
-  [data-active="true"] .benefit-items > :nth-child(3) {
-    animation-delay: 0.6s;
-  }
-  [data-active="true"] .benefit-bar {
-    animation: benefit-bar 1.1s 0.6s cubic-bezier(0.65, 0, 0.2, 1) backwards;
-  }
+  height: var(--card-height);
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: clip;
+  border: 1px solid rgb(12 39 86 / 0.12);
+  background: var(--color-white);
+  box-shadow: 0 -6px 24px rgb(12 39 86 / 0.08);
 }
 
-/* Entrances: wait for the section, then play once. */
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  [data-seen="false"] :is(.section-title, .services-logo, .services-card, .benefits-list, .benefits-scene) {
-    opacity: 0;
-  }
-
-  [data-seen="true"] .section-title {
-    animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-
-  /* The logo assembles, then the cards come out from behind it. */
-  [data-seen="true"] .services-logo {
-    z-index: 1;
-    animation: logo-grow 0.8s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  [data-seen="true"] .services-bracket {
-    animation: bracket-in 0.9s 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  .services-bracket-start {
-    --away: 60% -40%;
-  }
-  .services-bracket-end {
-    --away: -60% 40%;
-  }
-  [data-seen="true"] .services-wordmark {
-    animation: wipe 0.9s 0.7s cubic-bezier(0.65, 0, 0.2, 1) backwards;
-  }
-  [data-seen="true"] .services-card {
-    animation: card-out 0.9s calc(1s + var(--i) * 0.14s) cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  .services-card-left {
-    --away: 70%;
-    --turn: 5deg;
-  }
-  .services-card-right {
-    --away: -70%;
-    --turn: -5deg;
-  }
-
-  [data-seen="true"] .benefits-list > li {
-    animation: slide-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  .benefits-list > :nth-child(1) {
-    animation-delay: 0.25s !important;
-  }
-  .benefits-list > :nth-child(2) {
-    animation-delay: 0.37s !important;
-  }
-  .benefits-list > :nth-child(3) {
-    animation-delay: 0.49s !important;
-  }
-  .benefits-list > :nth-child(4) {
-    animation-delay: 0.61s !important;
-  }
-  [data-seen="true"] .benefits-disc {
-    animation: disc-in 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  [data-seen="true"] .benefits-phone {
-    animation: stand-up 1s 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  [data-seen="true"] .benefits-advisor {
-    animation: step-out 0.9s 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-}
-
-@keyframes rise {
-  from {
-    translate: 0 1.5rem;
-    opacity: 0;
-  }
-}
-@keyframes logo-grow {
-  from {
-    scale: 0.7;
-    opacity: 0;
-  }
-}
-@keyframes bracket-in {
-  from {
-    translate: var(--away);
-    opacity: 0;
-  }
-}
-@keyframes wipe {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-@keyframes card-out {
-  from {
-    translate: var(--away);
-    rotate: var(--turn);
-    opacity: 0;
-  }
-}
-@keyframes slide-in {
-  from {
-    translate: -4rem;
-    opacity: 0;
-  }
-}
-@keyframes disc-in {
-  from {
-    scale: 0;
-  }
-}
-@keyframes stand-up {
-  from {
-    translate: 0 100%;
-  }
-}
-@keyframes step-out {
-  from {
-    translate: -90%;
-  }
-}
-@keyframes benefit-bar {
-  from {
-    width: 100%;
-  }
-}
-@keyframes benefit-timer {
-  from {
-    transform: scaleX(0);
+@media (width >= 64rem) {
+  .benefit-card {
+    grid-template: minmax(0, 1fr) / 1fr 1.1fr;
   }
 }

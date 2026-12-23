@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-/** `seen` turns true once, `inView` follows whether the section is on screen. */
+/** `seen` turns true once, when the element first scrolls into view. */
 export function useInView<T extends HTMLElement>(threshold = 0.4) {
   const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
   const [seen, setSeen] = useState(false);
 
   useEffect(() => {
@@ -11,8 +10,9 @@ export function useInView<T extends HTMLElement>(threshold = 0.4) {
     if (!element) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setInView(entry.isIntersecting);
-        if (entry.isIntersecting) setSeen(true);
+        if (!entry.isIntersecting) return;
+        setSeen(true);
+        observer.disconnect();
       },
       { threshold },
     );
@@ -20,5 +20,5 @@ export function useInView<T extends HTMLElement>(threshold = 0.4) {
     return () => observer.disconnect();
   }, [threshold]);
 
-  return { ref, inView, seen };
+  return { ref, seen };
 }
