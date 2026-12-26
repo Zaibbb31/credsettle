@@ -120,7 +120,7 @@ export default function Help() {
               text="Qualified advocates and debt experts run your case, with clear terms and no hidden fees."
               className="bg-navy text-white"
             >
-              <Image src={team} alt="" sizes="(width < 64rem) 90vw, 36rem" className="mx-auto w-[92%] max-w-xl" />
+              <Image src={team} alt="" unoptimized className="mx-auto w-[92%] max-w-xl" />
             </Card>
           </Reveal>
         </div>
