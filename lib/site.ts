@@ -1,6 +1,9 @@
+/** A WhatsApp chat with the team, with the first message already written. */
+export const whatsapp = (message: string) => `https://wa.me/919289622596?text=${encodeURIComponent(message)}`;
+
 /** Public company facts, as published on credsettle.com. */
 export const SITE = {
-  whatsapp: `https://wa.me/919289622596?text=${encodeURIComponent("Hi, I want to book a free call about settling my loan.")}`,
+  whatsapp: whatsapp("Hi, I want to book a free call about settling my loan."),
   googleReviews: "https://share.google/UGjkJ5UCd6UiyJ7A6",
   rating: "4.6/5",
   reviewCount: "2,000+",

@@ -1,10 +1,9 @@
-"use client";
-
-import { motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
-import { ScrollTitle } from "@/components/ScrollText";
-import { NEW_TAB, SITE } from "@/lib/site";
+import { QuoteDownIcon, StarIcon } from "@hugeicons/core-free-icons";
+import { Reveal } from "@/components/ui/Reveal";
+import { ButtonLink, Tag } from "@/components/ui/kit";
+import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 /* Client reviews as published on credsettle.com. */
 const REVIEWS = [
@@ -13,59 +12,58 @@ const REVIEWS = [
       "CredSettle stopped the constant harassment immediately. They negotiated a Personal Loan settlement for far less than I owed, restoring my peace of mind and dignity.",
     name: "Ram Badhoriya",
     loan: "Personal loan",
-    tilt: -5,
   },
   {
     quote:
       "After months of stress from credit card debt, CredSettle helped me settle my outstanding balance at 40% of the original amount. The process was smooth and professional.",
     name: "Prabhdeep Singh",
     loan: "Credit card",
-    tilt: 4,
   },
   {
     quote:
       "I was struggling with my car loan payments. CredSettle negotiated a settlement that saved me thousands and helped me get back on track financially. Highly recommended!",
     name: "Venugopal K.",
     loan: "Car loan",
-    tilt: -3,
   },
 ];
 
 export default function Reviews() {
   return (
-    <section id="reviews" className="page-section overflow-x-clip bg-white">
-      <div className="mx-auto w-full max-w-8xl px-5 sm:px-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <ScrollTitle className="section-title" lines={["They were", "buried too."]} />
-          <a
-            href={SITE.googleReviews}
-            {...NEW_TAB}
-            className="group inline-flex items-center gap-2 self-start border-b-2 border-primary pb-1 font-medium transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:self-auto"
-          >
+    <section id="reviews" className="section">
+      <div className="wrap">
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <Tag icon={StarIcon}>Reviews</Tag>
+            <h2 className="section-title">
+              They were
+              <br />
+              buried too.
+            </h2>
+          </div>
+          <ButtonLink href={SITE.googleReviews} variant="quiet" arrow>
             {SITE.rating} from {SITE.reviewCount} Google reviews
-            <HugeiconsIcon icon={ArrowUpRight01Icon} size={20} strokeWidth={2} aria-hidden="true" />
-          </a>
+          </ButtonLink>
         </div>
 
-        <ul className="mt-10 grid gap-5 sm:mt-14 lg:grid-cols-3">
-          {REVIEWS.map(({ quote, name, loan, tilt }, i) => (
-            <motion.li
-              key={name}
-              initial={{ opacity: 0, y: 60, rotate: tilt }}
-              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ type: "spring", duration: 1, bounce: 0.2, delay: i * 0.12 }}
-              className="scroll-text review-sheet"
-            >
-              <blockquote className="text-lg leading-snug text-pretty">“{quote}”</blockquote>
-              <div className="mt-10 flex items-end justify-between gap-4">
-                <p className="leading-snug">
-                  <span className="block font-semibold">{name}</span>
-                  <span className="text-sm text-navy/75">{loan}</span>
-                </p>
-                <span aria-hidden="true" className="review-stamp">Settled</span>
-              </div>
-            </motion.li>
+        <ul className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-3">
+          {REVIEWS.map(({ quote, name, loan }, i) => (
+            <li key={name}>
+              <Reveal delay={i * 0.08} className="h-full">
+                <figure className={cn("flex h-full flex-col rounded-4xl p-6 md:p-8", i === 1 ? "bg-sun" : "bg-mist")}>
+                  <HugeiconsIcon icon={QuoteDownIcon} size={30} strokeWidth={1.8} aria-hidden="true" className="fill-navy" />
+                  <blockquote className="mt-6 grow text-lg leading-normal tracking-[-0.02em] text-pretty">{quote}</blockquote>
+                  <figcaption className="mt-10 flex items-center gap-3 leading-snug tracking-tight">
+                    <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-navy font-medium text-white">
+                      {name[0]}
+                    </span>
+                    <span>
+                      <span className="block font-medium">{name}</span>
+                      <span className="text-sm opacity-75">{loan}</span>
+                    </span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            </li>
           ))}
         </ul>
       </div>

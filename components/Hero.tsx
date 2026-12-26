@@ -1,81 +1,104 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import type { CSSProperties, PointerEvent } from "react";
+import { animate, motion, MotionConfig, useMotionValue, useReducedMotion } from "motion/react";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import {
+  BankIcon,
+  Car01Icon,
+  CreditCardIcon,
+  Invoice01Icon,
+  Money03Icon,
+  SmartPhone01Icon,
+  StarIcon,
+  Store01Icon,
+} from "@hugeicons/core-free-icons";
+import { ButtonLink, Tile, type Tone } from "@/components/ui/kit";
 import { NEW_TAB, SITE } from "@/lib/site";
-import BankBackdrop from "@/components/BankBackdrop";
-import PaperPile from "@/components/PaperPile";
 
-const FACTS = [
-  { lead: `${SITE.rating} on Google`, detail: `${SITE.reviewCount} reviews`, href: SITE.googleReviews },
-  { lead: "Run by a legal team", detail: `${SITE.operator}, Gurugram` },
-  { lead: "RBI-compliant", detail: "Safe, lawful and clear steps" },
-  { lead: "Free first call", detail: "No hidden fees" },
+/* Where each loan hangs: distance from the left, and string length on phones and on desktop. */
+const HANGING: { icon: IconSvgElement; tone: Tone; left: string; short: string; long: string; phone?: boolean }[] = [
+  { icon: CreditCardIcon, tone: "sun", left: "8%", short: "7.5rem", long: "min(25rem, 44svh)", phone: true },
+  { icon: Store01Icon, tone: "white", left: "15.5%", short: "0", long: "min(35rem, 62svh)" },
+  { icon: Car01Icon, tone: "navy", left: "25%", short: "10.5rem", long: "min(13rem, 23svh)", phone: true },
+  { icon: Money03Icon, tone: "sun", left: "50%", short: "7rem", long: "min(8.5rem, 14svh)", phone: true },
+  { icon: BankIcon, tone: "white", left: "74%", short: "10rem", long: "min(12rem, 21svh)", phone: true },
+  { icon: SmartPhone01Icon, tone: "sun", left: "84.5%", short: "0", long: "min(34rem, 60svh)" },
+  { icon: Invoice01Icon, tone: "navy", left: "92%", short: "7.5rem", long: "min(23rem, 41svh)", phone: true },
 ];
 
-const FOCUS =
-  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+function Hanging({ index, ...item }: (typeof HANGING)[number] & { index: number }) {
+  const rotate = useMotionValue(0);
+  const still = useReducedMotion();
 
-/** Pinned for one extra screen: scrolling turns the pile into one settled letter. */
-export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const strike = useTransform(scrollYProgress, [0.1, 0.65], ["0% 0.07em", "100% 0.07em"]);
-  const struck = useTransform(scrollYProgress, [0.1, 0.65], ["rgb(255 255 255 / 1)", "rgb(255 255 255 / 0.6)"]);
+  /** Brushing past a loan sets it swinging. */
+  const push = (event: PointerEvent) => {
+    if (still) return;
+    const way = event.movementX < 0 ? 1 : -1;
+    animate(rotate, 0, { type: "spring", stiffness: 26, damping: 1.8, velocity: way * 70 });
+  };
 
   return (
-    <section ref={ref} id="home" className="hero bg-white">
-      <div className="hero-screen">
-        <BankBackdrop progress={scrollYProgress} />
-
-        <div className="mx-auto grid min-h-0 w-full max-w-8xl flex-1 grid-rows-[auto_minmax(0,1fr)] px-5 sm:px-8 lg:grid-cols-[1.12fr_1fr] lg:grid-rows-1 lg:items-center lg:gap-8">
-          <div className="relative z-10 pt-[min(1rem,1.5svh)] text-white lg:pt-0">
-            <h1 className="hero-title">
-              <motion.span className="hero-strike" style={{ backgroundSize: strike, color: struck }}>
-                Buried in <br />
-                loan notices?
-              </motion.span>
-              <br />
-              <span className="whitespace-nowrap">Let’s settle them.</span>
-            </h1>
-            <p className="mt-[min(1.5rem,2svh)] max-w-sm text-base leading-snug text-pretty sm:text-lg">
-              Our legal team talks to your bank and helps you settle your loan or card dues for a lower amount.
-            </p>
-            <a
-              href={SITE.whatsapp}
-              {...NEW_TAB}
-              className={`group mt-[min(2.25rem,2.6svh)] inline-flex items-center gap-5 bg-white px-6 py-[min(1.125rem,1.7svh)] text-base font-medium text-navy transition-colors hover:bg-navy hover:text-white ${FOCUS}`}
-            >
-              Book a free call
-              <HugeiconsIcon
-                icon={ArrowRight02Icon}
-                strokeWidth={2}
-                aria-hidden="true"
-                className="size-5 transition-transform group-hover:translate-x-1.5"
-              />
-            </a>
-          </div>
-          <PaperPile progress={scrollYProgress} />
+    <motion.div
+      initial={{ y: "-110%" }}
+      animate={{ y: 0 }}
+      transition={{ type: "spring", duration: 1.5, bounce: 0.3, delay: 0.1 + index * 0.07 }}
+      style={{ left: item.left, "--short": item.short, "--long": item.long, "--i": index } as CSSProperties}
+      className={`absolute top-0 -ml-6 w-12 md:-ml-7 md:w-14 ${item.phone ? "" : "max-md:hidden"}`}
+    >
+      <motion.div style={{ rotate, transformOrigin: "top" }}>
+        <div className="sway flex flex-col items-center">
+          <span className="h-(--short) w-px bg-navy/25 md:h-(--long)" />
+          <span onPointerEnter={push} className="pointer-events-auto">
+            <Tile icon={item.icon} tone={item.tone} className="size-12 shadow-lift md:size-14" />
+          </span>
         </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
-        <ul className="relative z-10 mx-auto grid w-full max-w-8xl grid-cols-2 gap-x-6 px-5 pb-3 text-sm sm:px-8 sm:pb-6 lg:grid-cols-4">
-          {FACTS.map(({ lead, detail, href }) => (
-            <li key={lead} className="border-t border-navy/25 py-2 leading-snug sm:py-3.5">
-              <span className="block font-semibold sm:text-base">
-                {href ? (
-                  <a href={href} {...NEW_TAB} className="underline decoration-primary decoration-2 underline-offset-4 hover:text-primary">
-                    {lead}
-                  </a>
-                ) : (
-                  lead
-                )}
-              </span>
-              <span className="text-navy/80 max-sm:text-xs">{detail}</span>
-            </li>
+export default function Hero() {
+  return (
+    <section id="home" className="relative overflow-x-clip bg-white">
+      <MotionConfig reducedMotion="user">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-360">
+          {HANGING.map((item, i) => (
+            <Hanging key={item.left} index={i} {...item} />
           ))}
-        </ul>
+        </div>
+      </MotionConfig>
+
+      <div className="wrap relative flex flex-col items-center pt-62 pb-14 text-center md:pt-[max(14.5rem,31svh)] md:pb-20 pointer-events-none *:pointer-events-auto">
+        <a
+          href={SITE.googleReviews}
+          {...NEW_TAB}
+          className="group flex items-center gap-1.5 rounded-lg text-sm font-medium tracking-tight"
+        >
+          <span className="flex h-8 items-center gap-1.5 rounded-lg bg-navy px-3 text-white">
+            <HugeiconsIcon icon={StarIcon} size={15} strokeWidth={2} aria-hidden="true" className="fill-sun text-sun" />
+            {SITE.rating}
+          </span>
+          <span className="flex h-8 items-center rounded-lg bg-white px-3 ring-1 ring-navy/12 transition-colors ring-inset group-hover:bg-sun">
+            {SITE.reviewCount} Google reviews
+          </span>
+        </a>
+
+        <h1 className="display-title mt-6">
+          Buried in <br className="sm:hidden" />
+          loan notices?
+          <br />
+          Let’s <span className="marker">settle them.</span>
+        </h1>
+        <p className="lead mt-6 max-w-md md:text-lg">
+          Our legal team talks to your bank and helps you settle your loan or card dues for a lower amount.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+          <ButtonLink href={SITE.whatsapp}>Book a free call</ButtonLink>
+          <ButtonLink href="#steps" variant="quiet" arrow>
+            See how it works
+          </ButtonLink>
+        </div>
       </div>
     </section>
   );
