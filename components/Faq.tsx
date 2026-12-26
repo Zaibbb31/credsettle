@@ -1,6 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { BubbleChatQuestionIcon, PlusSignIcon, WhatsappIcon } from "@hugeicons/core-free-icons";
-import { ButtonLink, Tag, Tile } from "@/components/ui/kit";
+import { PlusSignIcon } from "@hugeicons/core-free-icons";
+import { ButtonLink } from "@/components/ui/kit";
 import { SITE, whatsapp } from "@/lib/site";
 
 const QUESTIONS = [
@@ -35,32 +35,31 @@ export default function Faq() {
     <section id="faq" className="section">
       <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
         <div>
-          <Tag icon={BubbleChatQuestionIcon}>FAQ</Tag>
           <h2 className="section-title">
             Questions,
             <br />
             answered.
           </h2>
-          <div className="mt-8 max-w-sm rounded-3xl bg-mist p-6 max-lg:hidden">
-            <Tile icon={WhatsappIcon} />
-            <p className="mt-5 font-medium tracking-tight">Something else on your mind?</p>
-            <p className="mt-1 text-[0.9375rem] leading-relaxed tracking-tight text-navy/72">Ask our team on WhatsApp.</p>
-            <ButtonLink href={whatsapp("Hi, I have a question about settling my loan.")} arrow className="mt-5">
-              Ask a question
-            </ButtonLink>
-          </div>
+          <p className="lead mt-6 max-w-xs">Something else on your mind? Ask our team on WhatsApp.</p>
+          <ButtonLink href={whatsapp("Hi, I have a question about settling my loan.")} variant="line" arrow className="mt-6">
+            Ask a question
+          </ButtonLink>
         </div>
 
-        <div className="grid content-start gap-2.5">
+        <div className="self-start border-b-[1.5px] border-navy">
           {QUESTIONS.map(({ q, a }, i) => (
-            <details key={q} name="faq" open={i === 0} className="group rounded-3xl bg-mist">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-4 pl-6 font-medium tracking-tight md:text-lg">
+            <details key={q} name="faq" open={i === 0} className="group border-t border-navy/25 first:border-t-[1.5px] first:border-navy">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg leading-snug font-semibold tracking-[-0.03em] md:text-[1.375rem]">
                 {q}
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white transition group-open:rotate-45 group-open:bg-sun">
-                  <HugeiconsIcon icon={PlusSignIcon} size={18} strokeWidth={2} aria-hidden="true" />
-                </span>
+                <HugeiconsIcon
+                  icon={PlusSignIcon}
+                  size={24}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                  className="shrink-0 transition-transform group-open:rotate-45"
+                />
               </summary>
-              <p className="lead max-w-xl px-6 pb-6 text-base!">{a}</p>
+              <p className="max-w-xl pb-7 text-[1.0625rem] leading-normal tracking-tight text-pretty">{a}</p>
             </details>
           ))}
         </div>

@@ -57,7 +57,7 @@ export default function SiteNav() {
       aria-label="Main"
       onPointerEnter={() => setFolded(false)}
       onFocus={() => setFolded(false)}
-      className="fixed inset-x-0 top-3 z-50 mx-auto flex w-fit items-center rounded-full bg-white/95 p-1.5 pl-5 shadow-lift ring-1 ring-navy/8 backdrop-blur-md max-lg:w-[calc(100%-1.5rem)] max-lg:justify-between md:top-4"
+      className="fixed inset-x-0 top-3 z-50 mx-auto flex w-fit items-center rounded-xl bg-white p-1.5 pl-4 shadow-bar ring-1 ring-navy/20 max-lg:w-[calc(100%-1.5rem)] max-lg:justify-between md:top-4"
     >
       <a href="#home" aria-label="CredSettle home" className="rounded-sm">
         <span className="logo h-6" />
@@ -74,7 +74,7 @@ export default function SiteNav() {
             <li key={href}>
               <a
                 href={href}
-                className="flex h-11 items-center rounded-full px-3.5 text-sm font-medium tracking-tight whitespace-nowrap transition-colors -outline-offset-2 hover:bg-navy/6"
+                className="flex h-11 items-center rounded-lg px-3.5 text-sm font-medium tracking-tight whitespace-nowrap decoration-sun decoration-4 underline-offset-6 -outline-offset-2 hover:underline"
               >
                 {label}
               </a>
@@ -94,7 +94,7 @@ export default function SiteNav() {
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen(!open)}
-          className="grid size-11 place-items-center rounded-full transition-colors hover:bg-navy/6 lg:hidden"
+          className="grid size-11 place-items-center rounded-lg transition-colors hover:bg-navy/6 lg:hidden"
         >
           <HugeiconsIcon icon={open ? Cancel01Icon : Menu01Icon} size={22} strokeWidth={2} aria-hidden="true" />
         </button>
@@ -104,11 +104,11 @@ export default function SiteNav() {
         id="site-menu"
         hidden={!open}
         onClick={() => setOpen(false)}
-        className="absolute inset-x-0 top-full mt-2 rounded-3xl bg-white p-2 shadow-lift ring-1 ring-navy/8 lg:hidden"
+        className="absolute inset-x-0 top-full mt-2 rounded-xl bg-white p-2 shadow-bar ring-1 ring-navy/20 lg:hidden"
       >
         {LINKS.map(({ label, href }) => (
           <li key={href}>
-            <a href={href} className="flex h-12 items-center rounded-2xl px-4 font-medium tracking-tight hover:bg-navy/6">
+            <a href={href} className="flex h-12 items-center rounded-lg px-4 font-medium tracking-tight hover:bg-navy/6">
               {label}
             </a>
           </li>

@@ -1,104 +1,86 @@
-"use client";
-
-import type { CSSProperties, PointerEvent } from "react";
-import { animate, motion, MotionConfig, useMotionValue, useReducedMotion } from "motion/react";
-import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
-import {
-  BankIcon,
-  Car01Icon,
-  CreditCardIcon,
-  Invoice01Icon,
-  Money03Icon,
-  SmartPhone01Icon,
-  StarIcon,
-  Store01Icon,
-} from "@hugeicons/core-free-icons";
-import { ButtonLink, Tile, type Tone } from "@/components/ui/kit";
+import type { ReactNode } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { StarIcon } from "@hugeicons/core-free-icons";
+import { Hanging } from "@/components/ui/Hanging";
+import { ButtonLink } from "@/components/ui/kit";
+import { Mark } from "@/components/ui/Mark";
 import { NEW_TAB, SITE } from "@/lib/site";
 
-/* Where each loan hangs: distance from the left, and string length on phones and on desktop. */
-const HANGING: { icon: IconSvgElement; tone: Tone; left: string; short: string; long: string; phone?: boolean }[] = [
-  { icon: CreditCardIcon, tone: "sun", left: "8%", short: "7.5rem", long: "min(25rem, 44svh)", phone: true },
-  { icon: Store01Icon, tone: "white", left: "15.5%", short: "0", long: "min(35rem, 62svh)" },
-  { icon: Car01Icon, tone: "navy", left: "25%", short: "10.5rem", long: "min(13rem, 23svh)", phone: true },
-  { icon: Money03Icon, tone: "sun", left: "50%", short: "7rem", long: "min(8.5rem, 14svh)", phone: true },
-  { icon: BankIcon, tone: "white", left: "74%", short: "10rem", long: "min(12rem, 21svh)", phone: true },
-  { icon: SmartPhone01Icon, tone: "sun", left: "84.5%", short: "0", long: "min(34rem, 60svh)" },
-  { icon: Invoice01Icon, tone: "navy", left: "92%", short: "7.5rem", long: "min(23rem, 41svh)", phone: true },
-];
+const Row = ({ label, children }: { label: string; children: ReactNode }) => (
+  <p className="flex justify-between gap-2 border-t border-navy/20 py-[0.35em]">
+    {label}
+    <span className="font-semibold tabular-nums">{children}</span>
+  </p>
+);
 
-function Hanging({ index, ...item }: (typeof HANGING)[number] & { index: number }) {
-  const rotate = useMotionValue(0);
-  const still = useReducedMotion();
+const Notice = ({ title, children }: { title: string; children: ReactNode }) => (
+  <div className="paper p-[1.1em] pt-[1.5em] text-[0.5rem] md:text-[0.6875rem]">
+    <p className="mb-[0.6em] text-[1.35em] leading-tight font-semibold tracking-tight">{title}</p>
+    {children}
+  </div>
+);
 
-  /** Brushing past a loan sets it swinging. */
-  const push = (event: PointerEvent) => {
-    if (still) return;
-    const way = event.movementX < 0 ? 1 : -1;
-    animate(rotate, 0, { type: "spring", stiffness: 26, damping: 1.8, velocity: way * 70 });
-  };
-
-  return (
-    <motion.div
-      initial={{ y: "-110%" }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", duration: 1.5, bounce: 0.3, delay: 0.1 + index * 0.07 }}
-      style={{ left: item.left, "--short": item.short, "--long": item.long, "--i": index } as CSSProperties}
-      className={`absolute top-0 -ml-6 w-12 md:-ml-7 md:w-14 ${item.phone ? "" : "max-md:hidden"}`}
-    >
-      <motion.div style={{ rotate, transformOrigin: "top" }}>
-        <div className="sway flex flex-col items-center">
-          <span className="h-(--short) w-px bg-navy/25 md:h-(--long)" />
-          <span onPointerEnter={push} className="pointer-events-auto">
-            <Tile icon={item.icon} tone={item.tone} className="size-12 shadow-lift md:size-14" />
-          </span>
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
+/** The headline, with the paperwork hanging over it. */
 export default function Hero() {
   return (
     <section id="home" className="relative overflow-x-clip bg-white">
-      <MotionConfig reducedMotion="user">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 mx-auto max-w-360">
-          {HANGING.map((item, i) => (
-            <Hanging key={item.left} index={i} {...item} />
-          ))}
-        </div>
-      </MotionConfig>
+      <div className="absolute inset-0 mx-auto max-w-360">
+        <Hanging index={0} className="left-[3%] w-26 md:w-36 lg:w-44" string="h-20 md:h-[min(17rem,32svh)]">
+          <Notice title="Card statement">
+            <Row label="Total due">₹1,84,200</Row>
+            <Row label="Minimum due">₹9,210</Row>
+            <Row label="Late fee">₹1,300</Row>
+            <p className="border-t border-navy/20 pt-[0.6em]">Payment overdue by 92 days.</p>
+          </Notice>
+        </Hanging>
+        <Hanging index={1} className="left-[17%] w-34 max-lg:hidden" string="h-24">
+          <Notice title="EMI bounced">
+            <Row label="EMI">₹18,450</Row>
+            <Row label="Charge">₹590</Row>
+          </Notice>
+        </Hanging>
+        <Hanging index={2} className="left-[36%] w-27 md:hidden" string="h-26">
+          <Notice title="EMI bounced">
+            <Row label="EMI">₹18,450</Row>
+            <Row label="Charge">₹590</Row>
+          </Notice>
+        </Hanging>
+        <Hanging index={3} className="right-[16.5%] w-36 max-lg:hidden" string="h-21">
+          <Notice title="14 missed calls">
+            <Row label="Recovery">9:10 am</Row>
+            <Row label="Recovery">11:45 am</Row>
+          </Notice>
+        </Hanging>
+        <Hanging index={4} className="right-[3%] w-25 md:w-36 lg:w-44" string="h-18 md:h-[min(15rem,28svh)]">
+          <Notice title="Demand notice">
+            <p>Dear borrower, your loan account is in default. Pay the full outstanding within 7 days, failing which legal action may follow.</p>
+            <p className="mt-[1em] border-t border-navy/20 pt-[0.6em] font-semibold">Final reminder</p>
+          </Notice>
+        </Hanging>
+      </div>
 
-      <div className="wrap relative flex flex-col items-center pt-62 pb-14 text-center md:pt-[max(14.5rem,31svh)] md:pb-20 pointer-events-none *:pointer-events-auto">
-        <a
-          href={SITE.googleReviews}
-          {...NEW_TAB}
-          className="group flex items-center gap-1.5 rounded-lg text-sm font-medium tracking-tight"
-        >
-          <span className="flex h-8 items-center gap-1.5 rounded-lg bg-navy px-3 text-white">
-            <HugeiconsIcon icon={StarIcon} size={15} strokeWidth={2} aria-hidden="true" className="fill-sun text-sun" />
-            {SITE.rating}
-          </span>
-          <span className="flex h-8 items-center rounded-lg bg-white px-3 ring-1 ring-navy/12 transition-colors ring-inset group-hover:bg-sun">
-            {SITE.reviewCount} Google reviews
-          </span>
-        </a>
-
-        <h1 className="display-title mt-6">
+      <div className="wrap pointer-events-none relative flex flex-col items-center pt-68 pb-16 text-center *:pointer-events-auto md:pt-[max(12rem,25svh)] md:pb-24 lg:pt-[max(16.5rem,31svh)]">
+        <h1 className="display-title">
           Buried in <br className="sm:hidden" />
           loan notices?
           <br />
-          Let’s <span className="marker">settle them.</span>
+          Let’s <Mark className="whitespace-nowrap">settle them.</Mark>
         </h1>
-        <p className="lead mt-6 max-w-md md:text-lg">
+        <p className="lead mt-6 max-w-md md:max-lg:max-w-72 lg:text-lg">
           Our legal team talks to your bank and helps you settle your loan or card dues for a lower amount.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
           <ButtonLink href={SITE.whatsapp}>Book a free call</ButtonLink>
-          <ButtonLink href="#steps" variant="quiet" arrow>
+          <ButtonLink href="#steps" variant="line">
             See how it works
           </ButtonLink>
         </div>
+        <a href={SITE.googleReviews} {...NEW_TAB} className="mt-7 flex items-center gap-2 rounded-sm text-sm tracking-tight">
+          <HugeiconsIcon icon={StarIcon} size={18} strokeWidth={1.6} aria-hidden="true" className="fill-sun" />
+          <span className="underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+            <b className="font-semibold">{SITE.rating}</b> from {SITE.reviewCount} Google reviews
+          </span>
+        </a>
       </div>
     </section>
   );

@@ -1,75 +1,78 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { CallBlockedIcon, Shield01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
-import { Reveal } from "@/components/ui/Reveal";
-import { Tag, Tile } from "@/components/ui/kit";
+import { Signature } from "@/components/ui/kit";
+import { Mark } from "@/components/ui/Mark";
 import { cn } from "@/lib/utils";
 import team from "@/public/brand/team.webp";
 
-function Card({ title, text, className, children }: { title: string; text: string; className?: string; children: ReactNode }) {
+function Card({ title, text, className, children }: { title: string; text: string; className: string; children: ReactNode }) {
   return (
-    <div className={cn("flex h-full flex-col overflow-clip rounded-4xl bg-mist", className)}>
-      <div className="p-6 pb-0 md:p-8 md:pb-0">
-        <h3 className="card-title">{title}</h3>
-        <p className="mt-2 max-w-md text-[0.9375rem] leading-relaxed tracking-tight text-pretty opacity-75">{text}</p>
+    <li className={cn("flex flex-col overflow-clip rounded-lg", className)}>
+      <div className="p-6 pb-0 md:p-9 md:pb-0">
+        <h3 className="text-2xl leading-tight font-semibold tracking-[-0.045em] md:text-[1.875rem]">{title}</h3>
+        <p className="mt-2.5 max-w-md leading-snug tracking-tight text-pretty">{text}</p>
       </div>
-      <div aria-hidden="true" className="relative mt-8 flex grow flex-col justify-end">
+      <div aria-hidden="true" className="relative mt-9 flex grow flex-col justify-end">
         {children}
       </div>
-    </div>
+    </li>
   );
 }
 
+const BILL = [
+  ["Loan taken", "₹2,00,000"],
+  ["Interest", "₹68,400"],
+  ["Late fees", "₹11,600"],
+];
+
 const Bill = () => (
-  <div className="mx-6 rounded-t-3xl bg-white p-5 pb-6 shadow-lift md:mx-auto md:w-104 md:p-7">
-    <p className="text-sm text-navy/72">Your loan bill</p>
-    <ul className="mt-3 text-[0.9375rem] font-medium tracking-tight">
-      {["Interest", "Late fees"].map((row) => (
-        <li key={row} className="flex items-center justify-between border-b border-navy/8 py-3.5">
-          <span className="text-navy/65 line-through decoration-navy decoration-2">{row}</span>
-          <span className="text-sm text-navy/72">Negotiated</span>
-        </li>
-      ))}
-    </ul>
-    <p className="mt-4 flex items-center justify-between rounded-2xl bg-sun p-4 font-semibold tracking-tight">
-      One lower payment
-      <span className="grid size-7 place-items-center rounded-full bg-navy text-sun">
-        <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={3} />
-      </span>
+  <div className="torn mx-auto -mt-1 mb-9 w-[84%] max-w-96 bg-white px-6 pt-6 pb-9 text-[0.9375rem] tracking-tight">
+    <p className="flex justify-between border-b border-dashed border-navy/50 pb-3 text-sm">
+      Loan bill <span>Sample</span>
+    </p>
+    {BILL.map(([row, amount]) => (
+      <p key={row} className="flex justify-between pt-3 tabular-nums">
+        {row} <span>{amount}</span>
+      </p>
+    ))}
+    <p className="mt-3 flex justify-between border-t border-dashed border-navy/50 pt-3 tabular-nums">
+      Bank asks for <span className="line-through decoration-2">₹2,80,000</span>
+    </p>
+    <p className="mt-2 flex items-baseline justify-between text-xl font-semibold tracking-tighter tabular-nums">
+      You settle for <Mark>₹1,40,000</Mark>
     </p>
   </div>
 );
 
+const CALLS = ["9:10 am", "9:42 am", "11:45 am", "1:15 pm", "4:20 pm"];
+
+/** A page from a call diary: every call crossed out and passed on. */
 const Calls = () => (
-  <ul className="grid gap-2 px-6 pb-6 md:px-8 md:pb-8">
-    {["9:10 am", "11:45 am", "4:20 pm"].map((time) => (
-      <li key={time} className="flex items-center gap-3 rounded-2xl bg-white p-3 pr-4 tracking-tight shadow-soft">
-        <Tile icon={CallBlockedIcon} className="size-10 shadow-none" />
-        <span className="grow leading-snug">
-          <span className="block text-[0.9375rem] font-medium">Recovery agent</span>
-          <span className="text-sm text-navy/72">{time}</span>
-        </span>
-        <span className="rounded-full bg-sun px-3 py-1 text-xs font-medium">Forwarded</span>
+  <ul className="px-6 pb-5 tracking-tight md:px-9 md:pb-7">
+    {CALLS.map((time) => (
+      <li key={time} className="grid grid-cols-[5rem_1fr_auto] items-baseline border-t border-navy/25 py-3 text-[0.9375rem] tabular-nums">
+        {time}
+        <span className="line-through decoration-[1.5px]">Recovery agent</span>
+        <span className="font-semibold">Our helpline</span>
       </li>
     ))}
   </ul>
 );
 
 const Letter = () => (
-  <div className="relative mx-auto -mb-10 w-[80%] max-w-92 rotate-[-3deg] rounded-2xl bg-white p-6 pb-24 shadow-lift md:p-8 md:pb-28">
-    <p className="font-semibold tracking-tight">Settlement letter</p>
-    <div className="mt-5 grid gap-2.5">
-      {["w-full", "w-11/12", "w-full", "w-10/12", "w-full", "w-2/3"].map((w, i) => (
-        <span key={i} className={`h-1.5 rounded-full bg-navy/12 ${w}`} />
-      ))}
-    </div>
-    <svg viewBox="0 0 160 40" className="mt-6 w-28" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-      <path d="M4 30C16 4 30 2 27 16s-18 22-7 10 20-16 21-3 12 3 20-6 9 13 21 3 16-9 28-1 20-2 42-6" />
-    </svg>
-    <span className="absolute right-[-8%] bottom-16 rotate-[-7deg] rounded-xl bg-sun px-4 py-2.5 text-2xl font-semibold tracking-tighter ring-4 ring-white">
-      Settled
-    </span>
+  <div className="paper relative mx-auto -mb-6 w-[84%] max-w-96 rotate-[-2deg] p-6 pb-14 text-[0.8125rem] md:p-8 md:pb-16">
+    <p className="flex justify-between">
+      Your bank <span>Sample</span>
+    </p>
+    <p className="mt-5 text-base leading-snug font-semibold tracking-tight">Settlement of your loan account</p>
+    <p className="mt-3">Dear customer,</p>
+    <p className="mt-2">
+      We accept your one-time payment as full and final settlement. Once it is received, your account will be closed and{" "}
+      <Mark>no further dues will be claimed.</Mark>
+    </p>
+    <Signature className="mt-5 w-28" />
+    <p className="mt-1">Bank manager</p>
+    <span className="stamp absolute right-5 bottom-10 rotate-[-9deg] text-[1.75rem] md:text-4xl">Settled</span>
   </div>
 );
 
@@ -77,53 +80,42 @@ export default function Help() {
   return (
     <section id="help" className="section">
       <div className="wrap">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <Tag icon={Shield01Icon}>How we help</Tag>
-            <h2 className="section-title">
-              Sleep well again.
-              <br />
-              We’ll handle the bank.
-            </h2>
-          </div>
-          <p className="lead max-w-sm">Forward the calls, share the notices and let qualified advocates run the case for you.</p>
-        </div>
+        <h2 className="section-title">
+          Sleep well again.
+          <br />
+          We’ll handle the bank.
+        </h2>
 
-        <div className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <Card
-              title="Pay less than you owe"
-              text="Our legal team negotiates a lower one-time payment with your bank or NBFC. Each lender decides its own terms."
-            >
-              <Bill />
-            </Card>
-          </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-5">
-            <Card
-              title="Fewer stressful calls"
-              text="Forward recovery calls to our legal helpline. Our advocates send notices to stop threats and home visits."
-            >
-              <Calls />
-            </Card>
-          </Reveal>
-          <Reveal className="lg:col-span-5">
-            <Card
-              title="Everything in writing"
-              text="Your bank gives you a formal settlement letter that protects you from future claims. You pay the bank directly."
-            >
-              <Letter />
-            </Card>
-          </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-7">
-            <Card
-              title="Lawyers on your side"
-              text="Qualified advocates and debt experts run your case, with clear terms and no hidden fees."
-              className="bg-navy text-white"
-            >
-              <Image src={team} alt="" unoptimized className="mx-auto w-[92%] max-w-xl" />
-            </Card>
-          </Reveal>
-        </div>
+        <ul className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-12">
+          <Card
+            title="Pay less than you owe"
+            text="Our legal team negotiates a lower one-time payment with your bank or NBFC. Each lender decides its own terms."
+            className="bg-navy/10 lg:col-span-7"
+          >
+            <Bill />
+          </Card>
+          <Card
+            title="Fewer stressful calls"
+            text="Forward recovery calls to our legal helpline. Our advocates send notices to stop threats and home visits."
+            className="border-[1.5px] border-navy lg:col-span-5"
+          >
+            <Calls />
+          </Card>
+          <Card
+            title="Everything in writing"
+            text="Your bank gives you a formal settlement letter that protects you from future claims. You pay the bank directly."
+            className="bg-sun lg:col-span-5"
+          >
+            <Letter />
+          </Card>
+          <Card
+            title="Lawyers on your side"
+            text="Qualified advocates and debt experts run your case, with clear terms and no hidden fees."
+            className="bg-navy text-white lg:col-span-7"
+          >
+            <Image src={team} alt="" unoptimized className="mx-auto w-[94%] max-w-152" />
+          </Card>
+        </ul>
       </div>
     </section>
   );
