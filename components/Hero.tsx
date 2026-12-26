@@ -1,27 +1,27 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { StarIcon } from "@hugeicons/core-free-icons";
-import { HoursCard, LawyerCard, LoanCard, PathCard } from "@/components/HeroCards";
+import { CallsCard, InterestCard, ReasonsCard, SalaryCard } from "@/components/HeroCards";
 import { Hanging } from "@/components/ui/Hanging";
 import { ButtonLink } from "@/components/ui/kit";
 import { Mark } from "@/components/ui/Mark";
 import { NEW_TAB, SITE } from "@/lib/site";
 
-/** The headline, with four cards on strings that explain what CredSettle does. */
+/** The headline, with the problems that bring people here hanging over it. */
 export default function Hero() {
   return (
     <section id="home" className="relative overflow-x-clip bg-white">
       <div className="absolute inset-0 mx-auto max-w-360">
         <Hanging index={0} className="left-[4%] w-[44%] max-w-44 md:max-w-none md:left-[2%] md:w-38 lg:w-46 xl:w-54" string="h-18 md:h-[min(17rem,31svh)]">
-          <LoanCard />
+          <CallsCard />
         </Hanging>
-        <Hanging index={1} className="right-[4%] w-[42%] max-w-42 md:right-auto md:max-w-none md:left-[19%] md:w-36 md:max-lg:hidden xl:w-40" string="h-22 md:h-19">
-          <HoursCard />
+        <Hanging index={1} className="right-[4%] w-[42%] max-w-42 md:right-auto md:max-w-none md:left-[21%] md:w-36 md:max-lg:hidden xl:w-40" string="h-22 md:h-19">
+          <SalaryCard />
         </Hanging>
-        <Hanging index={2} className="right-[19%] w-36 max-lg:hidden xl:w-42" string="h-22">
-          <LawyerCard />
+        <Hanging index={2} className="right-[21%] w-36 max-lg:hidden xl:w-42" string="h-22">
+          <InterestCard />
         </Hanging>
         <Hanging index={3} className="right-[2%] w-38 max-md:hidden lg:w-46 xl:w-54" string="h-[min(15rem,27svh)]">
-          <PathCard />
+          <ReasonsCard />
         </Hanging>
       </div>
 
