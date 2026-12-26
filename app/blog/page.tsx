@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
@@ -37,9 +38,17 @@ export default function Blog() {
           {POSTS.map((post, i) => (
             <li key={post.slug} className={wide(i) ? "lg:col-span-4" : "lg:col-span-2"}>
               <Link href={`/blog/${post.slug}`} className="group block">
-                <span aria-hidden="true" className={cn("@container block overflow-clip rounded-lg", TONE[post.cover.tone])}>
+                <span aria-hidden="true" className={cn("@container relative block overflow-clip rounded-lg", TONE[post.cover.tone])}>
+                  <Image
+                    src={post.cover.image}
+                    alt=""
+                    fill
+                    unoptimized
+                    loading={i < 2 ? "eager" : "lazy"}
+                    className="object-cover object-right transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
+                  />
                   <span
-                    className={cn("flex h-64 flex-col justify-end p-[5cqi] leading-[0.95] font-semibold tracking-[-0.06em] md:h-80", wide(i) ? "lg:h-96" : "lg:h-96 lg:justify-between")}
+                    className="relative z-10 flex h-64 flex-col justify-end p-[5cqi] leading-[0.95] font-semibold tracking-[-0.06em] md:h-80 lg:h-96"
                     style={{ fontSize: post.cover.size }}
                   >
                     <span className="transition-transform duration-500 ease-out group-hover:-translate-y-2 motion-reduce:transition-none">

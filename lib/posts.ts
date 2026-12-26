@@ -4,7 +4,7 @@ export type Post = {
   summary: string;
   topic: string;
   /** The words drawn large on the cover, sized to the width of the cover. */
-  cover: { lines: string[]; size: string; tone: "navy" | "sun" | "tint" | "line" };
+  cover: { lines: string[]; size: string; tone: "navy" | "sun" | "tint" | "line"; image: string };
   answer: string;
   /** Lists are ticked unless they are things to avoid or steps in order. */
   sections: { title: string; text: string[]; list?: string[]; kind?: "avoid" | "order" }[];
@@ -20,7 +20,7 @@ export const POSTS: Post[] = [
     title: "Can recovery agents call you at night?",
     summary: "The hours they must keep, what they can never do, and how to complain when they cross the line.",
     topic: "Recovery calls",
-    cover: { lines: ["8 am", "to 7 pm"], size: "19cqi", tone: "navy" },
+    cover: { lines: ["8 am", "to 7 pm"], size: "19cqi", tone: "navy", image: "/blog/recovery-calls.jpg" },
     answer: "No. Under RBI rules, recovery calls and visits should happen only between 8 am and 7 pm, unless you agreed to another time.",
     sections: [
       {
@@ -60,7 +60,7 @@ export const POSTS: Post[] = [
     title: "“Settled” or “closed”: one word that follows you",
     summary: "Both mean the bank has stopped asking. Only one looks good to the next lender.",
     topic: "Credit report",
-    cover: { lines: ["Settled", "is not", "closed"], size: "21cqi", tone: "sun" },
+    cover: { lines: ["Settled", "is not", "closed"], size: "21cqi", tone: "sun", image: "/blog/settled-vs-closed.jpg" },
     answer: "“Closed” means you paid everything. “Settled” means the bank accepted less. Settled ends the debt, but it can make new loans harder to get for years.",
     sections: [
       {
@@ -98,7 +98,7 @@ export const POSTS: Post[] = [
     title: "Do not pay until the letter says this",
     summary: "Six things to find in a settlement letter before a single rupee leaves your account.",
     topic: "Paperwork",
-    cover: { lines: ["Read", "before", "you pay"], size: "20cqi", tone: "tint" },
+    cover: { lines: ["Read", "before", "you pay"], size: "20cqi", tone: "tint", image: "/blog/settlement-letter.jpg" },
     answer: "Pay only after you have a letter from the lender itself with your account number, the final amount, the last date and a clear line that nothing more is owed.",
     sections: [
       {
@@ -136,7 +136,7 @@ export const POSTS: Post[] = [
     title: "The minimum due is built to keep you paying",
     summary: "We did the maths on a ₹1,00,000 card bill. After paying ₹5,000, you still owe almost all of it.",
     topic: "Credit cards",
-    cover: { lines: ["₹5,000 paid.", "₹870 gone."], size: "13cqi", tone: "line" },
+    cover: { lines: ["₹5,000 paid.", "₹870 gone."], size: "13cqi", tone: "line", image: "/blog/minimum-due-trap.jpg" },
     answer: "The minimum due keeps your card out of default, but most of it goes to interest and tax. On a ₹1,00,000 balance, a ₹5,000 payment may cut the debt by only about ₹870.",
     sections: [
       {
@@ -174,7 +174,7 @@ export const POSTS: Post[] = [
     title: "Your EMI bounced. Here is your first week.",
     summary: "One missed EMI is a small problem. What you do in the next seven days keeps it that way.",
     topic: "Missed EMIs",
-    cover: { lines: ["Day 1", "to day 7"], size: "19cqi", tone: "sun" },
+    cover: { lines: ["Day 1", "to day 7"], size: "19cqi", tone: "sun", image: "/blog/emi-bounced.jpg" },
     answer: "Pay it as soon as you can and tell the bank before they chase you. If you cannot pay, ask in writing for more time or a smaller EMI.",
     sections: [
       {
@@ -209,7 +209,7 @@ export const POSTS: Post[] = [
     title: "A loan app is threatening you. Do these things now.",
     summary: "How to lock your phone down, save the proof and report them, in the right order.",
     topic: "Loan apps",
-    cover: { lines: ["Save it.", "Block it.", "Report it."], size: "20cqi", tone: "navy" },
+    cover: { lines: ["Save it.", "Block it.", "Report it."], size: "20cqi", tone: "navy", image: "/blog/loan-app-threats.jpg" },
     answer: "Do not pay in panic. Save the proof, take away the app’s permissions, tell your family, and report it on 1930 or cybercrime.gov.in.",
     sections: [
       {

@@ -1,5 +1,12 @@
+import type { StaticImageData } from "next/image";
 import type { IconSvgElement } from "@hugeicons/react";
 import { BankIcon, Car01Icon, CreditCardIcon, Money03Icon, SmartPhone01Icon, Store01Icon } from "@hugeicons/core-free-icons";
+import personalArt from "@/public/services/personal-loan.webp";
+import creditArt from "@/public/services/credit-card.webp";
+import businessArt from "@/public/services/business-loan.webp";
+import carArt from "@/public/services/car-loan.webp";
+import nbfcArt from "@/public/services/nbfc-loan.webp";
+import loanArt from "@/public/services/loan-app.webp";
 
 type Pair = { title: string; text: string };
 
@@ -7,6 +14,7 @@ export type Service = {
   slug: string;
   name: string;
   icon: IconSvgElement;
+  art: StaticImageData;
   /** The page headline. The second part is highlighted. */
   headline: [string, string];
   lead: string;
@@ -31,6 +39,7 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: "personal-loan-settlement",
+    art: personalArt,
     name: "Personal loan",
     icon: Money03Icon,
     headline: ["Missed a few EMIs?", "Breathe first."],
@@ -69,6 +78,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "credit-card-settlement",
+    art: creditArt,
     name: "Credit card",
     icon: CreditCardIcon,
     headline: ["Paying every month,", "owing the same?"],
@@ -106,6 +116,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "business-loan-settlement",
+    art: businessArt,
     name: "Business loan",
     icon: Store01Icon,
     headline: ["Business is slow.", "The EMI is not."],
@@ -144,6 +155,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "car-loan-settlement",
+    art: carArt,
     name: "Car loan",
     icon: Car01Icon,
     headline: ["Worried they’ll", "take the car?"],
@@ -182,6 +194,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "nbfc-loan-settlement",
+    art: nbfcArt,
     name: "NBFC loan",
     icon: BankIcon,
     headline: ["Not a bank.", "Same rules."],
@@ -220,6 +233,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "loan-app-settlement",
+    art: loanArt,
     name: "Loan app",
     icon: SmartPhone01Icon,
     headline: ["Threats on your phone?", "You’re not alone."],
