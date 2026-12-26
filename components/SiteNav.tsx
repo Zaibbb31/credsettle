@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { label: "Services", href: "/services" },
   { label: "Blogs", href: "/blog" },
+  { label: "About us", href: "/about-us" },
 ];
 
 /** Floating bar. Scrolling down folds the links away, scrolling up brings them back. */

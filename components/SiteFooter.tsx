@@ -18,6 +18,7 @@ const COLUMNS = [
   {
     title: "CredSettle",
     links: [
+      { label: "About us", href: "/about-us" },
       { label: "Reviews", href: "/#reviews" },
       { label: "FAQ", href: "/#faq" },
       { label: "Blog", href: "/blog" },

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { IconSvgElement } from "@hugeicons/react";
 import { BankIcon, Car01Icon, CreditCardIcon, Money03Icon, SmartPhone01Icon, Store01Icon } from "@hugeicons/core-free-icons";
+import { Carousel } from "@/components/ui/Carousel";
 import { Tile, type Tone } from "@/components/ui/kit";
 import { NEW_TAB, whatsapp } from "@/lib/site";
 
@@ -29,7 +30,7 @@ export default function Loans() {
       <h2 id="loans-title" className="sr-only">
         Loans we settle
       </h2>
-      <ul className="wrap grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
+      <Carousel id="loan-cards" label="Scroll through the loans" className="wrap md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-10 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
         {LOANS.map(({ name, text, icon, tone, papers }) => (
           <li key={name}>
             <a
@@ -41,11 +42,11 @@ export default function Loans() {
                 <span className="absolute inset-x-0 top-9 bottom-0 rounded-3xl rounded-tl-none bg-navy/10" />
                 <span className="absolute top-5 left-0 h-12 w-2/5 rounded-t-2xl bg-navy/10 [clip-path:inset(0_0_2rem)]" />
                 <span className="sheet text-left" style={sheet("-46%", "-7deg", "0.375rem")}>
-                  <span className="block max-md:hidden">{papers[0]}</span>
+                  <span className="block">{papers[0]}</span>
                   <Lines />
                 </span>
                 <span className="sheet text-left" style={sheet("46%", "6deg", "0.25rem")}>
-                  <span className="block text-right max-md:hidden">{papers[1]}</span>
+                  <span className="block text-right">{papers[1]}</span>
                   <Lines />
                 </span>
                 <span className="sheet border-transparent! bg-sun! text-center" style={sheet("0%", "-2deg", "0.625rem")}>
@@ -66,7 +67,7 @@ export default function Loans() {
             </a>
           </li>
         ))}
-      </ul>
+      </Carousel>
     </section>
   );
 }

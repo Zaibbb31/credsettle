@@ -2,6 +2,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { PlusSignIcon } from "@hugeicons/core-free-icons";
 import { ButtonLink } from "@/components/ui/kit";
 import { SITE, whatsapp } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const QUESTIONS = [
   {
@@ -30,9 +31,9 @@ const QUESTIONS = [
   },
 ];
 
-export default function Faq() {
+export default function Faq({ questions = QUESTIONS, className }: { questions?: typeof QUESTIONS; className?: string }) {
   return (
-    <section id="faq" className="section">
+    <section id="faq" className={cn("section", className)}>
       <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
         <div>
           <h2 className="section-title">
@@ -47,7 +48,7 @@ export default function Faq() {
         </div>
 
         <div className="self-start border-b-[1.5px] border-navy">
-          {QUESTIONS.map(({ q, a }, i) => (
+          {questions.map(({ q, a }, i) => (
             <details key={q} name="faq" open={i === 0} className="group border-t border-navy/25 first:border-t-[1.5px] first:border-navy">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg leading-snug font-semibold tracking-[-0.03em] md:text-[1.375rem]">
                 {q}
