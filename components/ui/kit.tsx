@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { NEW_TAB } from "@/lib/site";
@@ -43,7 +44,7 @@ export function ButtonLink({
   children: ReactNode;
 }) {
   return (
-    <a
+    <Link
       href={href}
       {...(href.startsWith("http") && NEW_TAB)}
       className={cn(
@@ -62,7 +63,7 @@ export function ButtonLink({
           className="transition-transform group-hover:translate-x-1"
         />
       )}
-    </a>
+    </Link>
   );
 }
 

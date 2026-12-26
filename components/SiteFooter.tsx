@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import Link from "next/link";
 import { Hanging } from "@/components/ui/Hanging";
 import { ButtonLink, Signature } from "@/components/ui/kit";
 import { Mark } from "@/components/ui/Mark";
@@ -8,17 +9,18 @@ const COLUMNS = [
   {
     title: "Explore",
     links: [
-      { label: "Loans", href: "#loans" },
-      { label: "How we help", href: "#help" },
-      { label: "Steps", href: "#steps" },
-      { label: "Calculator", href: "#calculator" },
+      { label: "Services", href: "/services" },
+      { label: "How we help", href: "/#help" },
+      { label: "Steps", href: "/#steps" },
+      { label: "Calculator", href: "/#calculator" },
     ],
   },
   {
     title: "CredSettle",
     links: [
-      { label: "Reviews", href: "#reviews" },
-      { label: "FAQ", href: "#faq" },
+      { label: "Reviews", href: "/#reviews" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Blog", href: "/blog" },
       { label: "Privacy policy", href: SITE.privacy },
       { label: "Terms", href: SITE.terms },
     ],
@@ -68,7 +70,7 @@ export default function SiteFooter() {
           <p className="lead mt-6 max-w-sm md:text-lg">Tell us about your loan. The first call is free, and a legal team is on the other end.</p>
           <div className="mt-8 flex flex-wrap gap-2.5">
             <ButtonLink href={SITE.whatsapp}>Book a free call</ButtonLink>
-            <ButtonLink href="#calculator" variant="line">
+            <ButtonLink href="/#calculator" variant="line">
               Try the calculator
             </ButtonLink>
           </div>
@@ -87,13 +89,13 @@ export default function SiteFooter() {
                 <ul className="mt-2 text-sm tracking-tight">
                   {links.map(({ label, href }) => (
                     <li key={label}>
-                      <a
+                      <Link
                         href={href}
                         {...(href.startsWith("http") && NEW_TAB)}
                         className="inline-block rounded-sm py-2 text-navy/72 decoration-sun decoration-3 underline-offset-4 hover:text-navy hover:underline"
                       >
                         {label}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
@@ -9,12 +10,8 @@ import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { label: "Loans", href: "#loans" },
-  { label: "How we help", href: "#help" },
-  { label: "Steps", href: "#steps" },
-  { label: "Calculator", href: "#calculator" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Services", href: "/services" },
+  { label: "Blogs", href: "/blog" },
 ];
 
 /** Floating bar. Scrolling down folds the links away, scrolling up brings them back. */
@@ -59,9 +56,9 @@ export default function SiteNav() {
       onFocus={() => setFolded(false)}
       className="fixed inset-x-0 top-3 z-50 mx-auto flex w-fit items-center rounded-xl bg-white p-1.5 pl-4 shadow-bar ring-1 ring-navy/20 max-lg:w-[calc(100%-1.5rem)] max-lg:justify-between md:top-4"
     >
-      <a href="#home" aria-label="CredSettle home" className="rounded-sm">
+      <Link href="/" aria-label="CredSettle home" className="rounded-sm">
         <span className="logo h-6" />
-      </a>
+      </Link>
 
       <div
         className={cn(
@@ -72,12 +69,12 @@ export default function SiteNav() {
         <ul className="flex min-w-0 overflow-clip pl-5">
           {LINKS.map(({ label, href }) => (
             <li key={href}>
-              <a
+              <Link
                 href={href}
                 className="flex h-11 items-center rounded-lg px-3.5 text-sm font-medium tracking-tight whitespace-nowrap decoration-sun decoration-4 underline-offset-6 -outline-offset-2 hover:underline"
               >
                 {label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -108,9 +105,9 @@ export default function SiteNav() {
       >
         {LINKS.map(({ label, href }) => (
           <li key={href}>
-            <a href={href} className="flex h-12 items-center rounded-lg px-4 font-medium tracking-tight hover:bg-navy/6">
+            <Link href={href} className="flex h-12 items-center rounded-lg px-4 font-medium tracking-tight hover:bg-navy/6">
               {label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
