@@ -5,9 +5,10 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-sun: #ffce1b;
+  --color-sun: #fbf711;
   --color-navy: #000c6f;
 
+  --shadow-soft: 0 1px 2px rgb(0 12 111 / 0.05), 0 10px 28px -10px rgb(0 12 111 / 0.16);
   --shadow-bar: 0 10px 30px -14px rgb(0 12 111 / 0.35);
 }
 
@@ -31,6 +32,13 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* Animated in by script, so shown as is when there is none. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1 !important;
   }
 }
 
@@ -64,6 +72,13 @@
   text-wrap: balance;
 }
 
+@utility card-title {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
 @utility lead {
   color: rgb(0 12 111 / 0.72);
   font-size: 1.0625rem;
@@ -85,7 +100,7 @@
 .mark {
   margin-inline: -0.12em;
   padding: 0.04em 0.12em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23ffce1b' d='M3 7 40 4l58 1 60-3 39 2 2 9-2 11 3 10-42 2-61 1-55 1-39-1-2-9 2-11z'/%3E%3C/svg%3E") 0 60% / 100% 88% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23fbf711' d='M3 7 40 4l58 1 60-3 39 2 2 9-2 11 3 10-42 2-61 1-55 1-39-1-2-9 2-11z'/%3E%3C/svg%3E") 0 60% / 100% 88% no-repeat;
   box-decoration-break: clone;
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -145,19 +160,29 @@
   }
 }
 
-/* Loan files: pointing at one opens the cover and lifts the papers out. */
-.file-paper,
-.file-cover {
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Loan folders: the papers rise when the folder is pointed at. */
+.sheet {
+  position: absolute;
+  top: 1.75rem;
+  left: 50%;
+  width: 46%;
+  height: 8rem;
+  border: 1px solid rgb(0 12 111 / 0.12);
+  border-radius: 0.75rem;
+  background: var(--color-white);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  translate: calc(-50% + var(--x)) var(--y, 0);
+  rotate: var(--r);
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    rotate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
-.file-cover {
-  transform-origin: bottom;
-}
-.file:is(:hover, :focus-visible) .file-cover {
-  transform: perspective(60rem) rotateX(-14deg);
-}
-.file:is(:hover, :focus-visible) .file-paper {
-  transform: translateY(-0.9rem) rotate(var(--lift));
+.folder:is(:hover, :focus-visible) .sheet {
+  translate: calc(-50% + var(--x) * 1.05) calc(var(--y, 0px) - 1.375rem);
+  rotate: calc(var(--r) * 1.4);
 }
 
 /* Steps: cards pile up under the navbar, each a little lower than the last. */

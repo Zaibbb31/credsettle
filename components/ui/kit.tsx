@@ -1,8 +1,28 @@
 import type { ReactNode } from "react";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { NEW_TAB } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+export type Tone = "navy" | "sun" | "white";
+
+const TILE: Record<Tone, string> = {
+  navy: "bg-navy text-sun",
+  sun: "bg-sun text-navy",
+  white: "bg-white text-navy ring-1 ring-navy/10",
+};
+
+/** A rounded square holding an icon: used on the loan folders and in the statement. */
+export function Tile({ icon, tone = "navy", className }: { icon: IconSvgElement; tone?: Tone; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("inline-grid size-11 shrink-0 place-items-center rounded-[28%] shadow-soft", TILE[tone], className)}
+    >
+      <HugeiconsIcon icon={icon} strokeWidth={1.8} className="size-1/2" />
+    </span>
+  );
+}
 
 const BUTTON = {
   navy: "bg-navy text-white hover:bg-sun hover:text-navy",
