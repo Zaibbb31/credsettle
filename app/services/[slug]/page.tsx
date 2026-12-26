@@ -10,7 +10,7 @@ import { ButtonLink, PenTick } from "@/components/ui/kit";
 import { Mark } from "@/components/ui/Mark";
 import { POSTS } from "@/lib/posts";
 import { SERVICES } from "@/lib/services";
-import { whatsapp } from "@/lib/site";
+import { contact } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import lawyer from "@/public/services/lawyer.webp";
 
@@ -34,7 +34,7 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
 
   const { name, art, headline, lead, notice, work, papers, honest, faqs } = service;
-  const chat = whatsapp(`Hi, I want to book a free call about settling my ${name.toLowerCase()}.`);
+  const book = contact({ loan: name });
   const notes = notice.lines.filter((line) => typeof line !== "string");
   const post = POSTS.find((item) => item.slug === service.post);
 
@@ -58,7 +58,7 @@ export default async function ServicePage({ params }: Props) {
               </h1>
               <p className="mt-6 max-w-md text-lg leading-snug tracking-tight text-pretty md:text-xl">{lead}</p>
               <div className="mt-8 flex flex-wrap gap-2.5">
-                <ButtonLink href={chat}>Book a free call</ButtonLink>
+                <ButtonLink href={book}>Book a free call</ButtonLink>
                 <ButtonLink href="#notice" variant="line">
                   Read the {notice.chat ? "messages" : "notice"}
                 </ButtonLink>
@@ -198,7 +198,7 @@ export default async function ServicePage({ params }: Props) {
                 <h2 className="text-[1.875rem] leading-tight font-semibold tracking-[-0.05em] md:text-[2.5rem]">Keep these ready</h2>
                 <p className="mt-1 text-lg tracking-tight">Missing something? Call us anyway.</p>
               </div>
-              <ButtonLink href={chat} arrow>
+              <ButtonLink href={book} arrow>
                 Send them to us
               </ButtonLink>
             </div>

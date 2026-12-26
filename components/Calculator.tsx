@@ -2,7 +2,7 @@
 
 import { useId, useState, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/kit";
-import { whatsapp } from "@/lib/site";
+import { contact } from "@/lib/site";
 
 const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 
@@ -81,7 +81,8 @@ export default function Calculator() {
             </div>
             <div>
               <ButtonLink
-                href={whatsapp(`Hi, I owe about ${rupees(owed)} and want to book a free call about settling it.`)}
+                href={contact({ owed })}
+                prefetch={false}
                 arrow
                 className="w-full"
               >

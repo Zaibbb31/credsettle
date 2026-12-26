@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { PlusSignIcon } from "@hugeicons/core-free-icons";
 import { ButtonLink } from "@/components/ui/kit";
-import { SITE, whatsapp } from "@/lib/site";
+import { contact, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const QUESTIONS = [
@@ -41,8 +41,8 @@ export default function Faq({ questions = QUESTIONS, className }: { questions?: 
             <br />
             answered.
           </h2>
-          <p className="lead mt-6 max-w-xs">Something else on your mind? Ask our team on WhatsApp.</p>
-          <ButtonLink href={whatsapp("Hi, I have a question about settling my loan.")} variant="line" arrow className="mt-6">
+          <p className="lead mt-6 max-w-xs">Something else on your mind? Ask our team.</p>
+          <ButtonLink href={contact()} variant="line" arrow className="mt-6">
             Ask a question
           </ButtonLink>
         </div>

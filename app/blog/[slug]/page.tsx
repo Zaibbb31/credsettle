@@ -9,7 +9,7 @@ import { ButtonLink, PenTick, Tile } from "@/components/ui/kit";
 import { Mark } from "@/components/ui/Mark";
 import { POSTS } from "@/lib/posts";
 import { SERVICES } from "@/lib/services";
-import { SITE } from "@/lib/site";
+import { contact } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -108,9 +108,9 @@ export default async function PostPage({ params }: Props) {
 
               <p className="mt-10 text-sm leading-relaxed tracking-tight text-navy/72">
                 This is general information, not legal advice for your case. Rules change and every loan is different. For yours,{" "}
-                <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="font-medium text-navy underline underline-offset-4">
+                <Link href={contact()} className="font-medium text-navy underline underline-offset-4">
                   talk to our team
-                </a>
+                </Link>
                 .
               </p>
             </div>

@@ -4,7 +4,7 @@ import { CallsCard, InterestCard, ReasonsCard, SalaryCard } from "@/components/H
 import { Hanging } from "@/components/ui/Hanging";
 import { ButtonLink } from "@/components/ui/kit";
 import { Mark } from "@/components/ui/Mark";
-import { NEW_TAB, SITE } from "@/lib/site";
+import { contact, NEW_TAB, SITE } from "@/lib/site";
 
 /** The headline, with the problems that bring people here hanging over it. */
 export default function Hero() {
@@ -36,7 +36,7 @@ export default function Hero() {
           Our legal team talks to your bank and helps you settle your loan or card dues for a lower amount.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-          <ButtonLink href={SITE.whatsapp}>Book a free call</ButtonLink>
+          <ButtonLink href={contact()}>Book a free call</ButtonLink>
           <ButtonLink href="#steps" variant="line">
             See how it works
           </ButtonLink>

@@ -7,7 +7,7 @@ import SiteNav from "@/components/SiteNav";
 import Story from "@/components/Story";
 import { ButtonLink, PenTick, Signature } from "@/components/ui/kit";
 import { Mark } from "@/components/ui/Mark";
-import { SITE } from "@/lib/site";
+import { contact, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import team from "@/public/brand/team.webp";
 import lawyer from "@/public/services/lawyer.webp";
@@ -87,7 +87,7 @@ export default function AboutUs() {
                 Debt can pour. Our legal team stands between you and the bank.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-2.5 short:justify-start">
-                <ButtonLink href={SITE.whatsapp}>Book a free call</ButtonLink>
+                <ButtonLink href={contact()}>Book a free call</ButtonLink>
                 <ButtonLink href="#story" variant="line">
                   Our story
                 </ButtonLink>

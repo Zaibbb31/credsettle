@@ -8,7 +8,7 @@ import SiteNav from "@/components/SiteNav";
 import { ButtonLink, PenTick } from "@/components/ui/kit";
 import { Mark } from "@/components/ui/Mark";
 import { SERVICES } from "@/lib/services";
-import { SITE, whatsapp } from "@/lib/site";
+import { contact } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import handshake from "@/public/services/handshake.webp";
 import lawyer from "@/public/services/lawyer.webp";
@@ -35,7 +35,7 @@ export default function Services() {
                 <ButtonLink href="#loans" className="hover:bg-white">
                   Find my loan
                 </ButtonLink>
-                <ButtonLink href={SITE.whatsapp} variant="line">
+                <ButtonLink href={contact()} variant="line">
                   Book a free call
                 </ButtonLink>
               </div>
@@ -124,7 +124,7 @@ export default function Services() {
                 ))}
               </ul>
               <ButtonLink
-                href={whatsapp("Hi, I am not sure if I should settle my loan. Can you help me decide?")}
+                href={contact()}
                 arrow
                 className="mt-6 mb-10 bg-sun text-navy hover:bg-white lg:mb-0"
               >

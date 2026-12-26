@@ -61,7 +61,7 @@ const Closing = () => (
 );
 
 const STEPS: { name: string; text: string; scene: ReactNode }[] = [
-  { name: "Book a free call", text: "Message us on WhatsApp. The first call costs nothing and there are no hidden fees.", scene: <Chat /> },
+  { name: "Book a free call", text: "Send us a short message. The first call costs nothing and there are no hidden fees.", scene: <Chat /> },
   { name: "We read your case", text: "Share your papers. Our advocates go through them and tell you where you stand.", scene: <Papers /> },
   { name: "We negotiate", text: "We talk to your bank or NBFC for a lower one-time payment, and handle the recovery calls.", scene: <Offers /> },
   { name: "You pay and close", text: "Your money goes to the bank, never through us. The loan ends on paper.", scene: <Closing /> },

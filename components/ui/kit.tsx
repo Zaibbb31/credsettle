@@ -34,18 +34,21 @@ export function ButtonLink({
   href,
   variant = "navy",
   arrow = false,
+  prefetch,
   className,
   children,
 }: {
   href: string;
   variant?: keyof typeof BUTTON;
   arrow?: boolean;
+  prefetch?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       {...(href.startsWith("http") && NEW_TAB)}
       className={cn(
         "group inline-flex h-12 items-center justify-center gap-2 rounded-lg px-5 text-[0.9375rem] font-medium tracking-tight whitespace-nowrap transition-colors sm:px-6",

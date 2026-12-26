@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Hanging } from "@/components/ui/Hanging";
 import { ButtonLink, Signature } from "@/components/ui/kit";
 import { Mark } from "@/components/ui/Mark";
-import { NEW_TAB, SITE } from "@/lib/site";
+import { contact, NEW_TAB, SITE } from "@/lib/site";
 
 const COLUMNS = [
   {
@@ -19,6 +19,7 @@ const COLUMNS = [
     title: "CredSettle",
     links: [
       { label: "About us", href: "/about-us" },
+      { label: "Contact us", href: "/contact-us" },
       { label: "Reviews", href: "/#reviews" },
       { label: "FAQ", href: "/#faq" },
       { label: "Blog", href: "/blog" },
@@ -70,7 +71,7 @@ export default function SiteFooter() {
           </h2>
           <p className="lead mt-6 max-w-sm md:text-lg">Tell us about your loan. The first call is free, and a legal team is on the other end.</p>
           <div className="mt-8 flex flex-wrap gap-2.5">
-            <ButtonLink href={SITE.whatsapp}>Book a free call</ButtonLink>
+            <ButtonLink href={contact()}>Book a free call</ButtonLink>
             <ButtonLink href="/#calculator" variant="line">
               Try the calculator
             </ButtonLink>

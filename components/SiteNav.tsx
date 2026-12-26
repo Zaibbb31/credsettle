@@ -6,13 +6,14 @@ import { useMotionValueEvent, useScroll } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 import { ButtonLink } from "@/components/ui/kit";
-import { SITE } from "@/lib/site";
+import { contact } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
   { label: "Services", href: "/services" },
   { label: "Blogs", href: "/blog" },
   { label: "About us", href: "/about-us" },
+  { label: "Contact us", href: "/contact-us" },
 ];
 
 /** Floating bar. Scrolling down folds the links away, scrolling up brings them back. */
@@ -82,7 +83,7 @@ export default function SiteNav() {
       </div>
 
       <div className="flex items-center gap-1 lg:ml-6">
-        <ButtonLink href={SITE.whatsapp} arrow className="h-11 text-sm sm:px-5">
+        <ButtonLink href={contact()} arrow className="h-11 text-sm sm:px-5">
           Book a call
         </ButtonLink>
         <button

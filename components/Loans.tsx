@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import type { IconSvgElement } from "@hugeicons/react";
 import { BankIcon, Car01Icon, CreditCardIcon, Money03Icon, SmartPhone01Icon, Store01Icon } from "@hugeicons/core-free-icons";
 import { Carousel } from "@/components/ui/Carousel";
 import { Tile, type Tone } from "@/components/ui/kit";
-import { NEW_TAB, whatsapp } from "@/lib/site";
+import { contact } from "@/lib/site";
 
 const LOANS: { name: string; text: string; icon: IconSvgElement; tone: Tone; papers: [string, string] }[] = [
   { name: "Personal loan", text: "Settle unpaid dues through legal negotiation and close the loan with a bank NOC.", icon: Money03Icon, tone: "navy", papers: ["Overdue", "Notice"] },
@@ -23,7 +24,7 @@ const Lines = () => (
 
 const sheet = (x: string, r: string, y = "0px") => ({ "--x": x, "--r": r, "--y": y }) as CSSProperties;
 
-/** One case folder per loan. Each opens a chat that already names the loan. */
+/** One case folder per loan. Each opens the contact form with that loan picked. */
 export default function Loans() {
   return (
     <section id="loans" aria-labelledby="loans-title" className="scroll-mt-24 pb-14 md:pb-20">
@@ -33,9 +34,8 @@ export default function Loans() {
       <Carousel id="loan-cards" label="Scroll through the loans" className="wrap md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-10 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-14">
         {LOANS.map(({ name, text, icon, tone, papers }) => (
           <li key={name}>
-            <a
-              href={whatsapp(`Hi, I want to book a free call about settling my ${name.toLowerCase()}.`)}
-              {...NEW_TAB}
+            <Link
+              href={contact({ loan: name })}
               className="folder block rounded-3xl text-center"
             >
               <span aria-hidden="true" className="relative isolate block h-44 overflow-clip rounded-3xl [overflow-clip-margin:2rem] md:h-52">
@@ -64,7 +64,7 @@ export default function Loans() {
               <span className="mx-auto mt-2 block max-w-xs text-sm leading-relaxed tracking-tight text-pretty text-navy/72 md:text-[0.9375rem]">
                 {text}
               </span>
-            </a>
+            </Link>
           </li>
         ))}
       </Carousel>
